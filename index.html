@@ -55,6 +55,10 @@
         <li class="tree-sub tree-sub2"><a href="#pulse"><span class="ft ft-dir">▸</span>pulse/</a></li>
         <li class="tree-sub tree-sub2"><a href="#edge"><span class="ft ft-dir">▸</span>edge/</a></li>
         <li class="tree-sub"><a href="#engine"><span class="ft ft-dir">▸</span>engine/</a></li>
+        <li class="tree-sub"><a href="#portal"><span class="ft ft-dir">▸</span>portal/</a></li>
+        <li class="tree-sub"><a href="#ads"><span class="ft ft-dir">▸</span>ads/</a></li>
+        <li class="tree-sub"><a href="#planner"><span class="ft ft-dir">▸</span>planner/</a></li>
+        <li class="tree-sub"><a href="#assistant"><span class="ft ft-dir">▸</span>assistant/</a></li>
         <li class="tree-sub"><a href="#rebuild"><span class="ft ft-dir">▸</span>rebuild/</a></li>
         <li class="tree-sub"><a href="#test-suite"><span class="ft ft-dir">▸</span>test-suite/</a></li>
         <li class="tree-sub"><a href="#shield"><span class="ft ft-dir">▸</span>shield/</a></li>
@@ -117,7 +121,9 @@
             I joined Renellence as a Software &amp; Automation Developer Co-op in August 2026. I'm rebuilding the
             company's sales systems around one relational database: three apps on top of it (Pulse for reps'
             phones, Edge for the desktop, Compass for managers' 1-on-1s), every outside service feeding into it,
-            one engine that replaced the order and onboarding workflows, and HubSpot retired.
+            one engine that replaced the order and onboarding workflows, and HubSpot retired. Since then: a customer
+            portal, Meta ads run from Edge with leads routed to reps by postal code, and a Friday check-in where
+            Claude helps plan each rep's week.
           </p>
         </header>
 
@@ -455,8 +461,9 @@
             <h3>The engine</h3>
             <p class="case-lede">
               One Node service that does everything the apps can't do themselves: every call to an outside service,
-              a 5-minute tick, and verified webhooks. It replaced the n8n workflows that ran sales orders and customer
-              onboarding, so the whole order-to-cash path is now plain, tested code reading and writing the one database.
+              a 5-minute tick, and verified webhooks. It replaced the n8n workflows that ran sales orders, customer
+              onboarding, shipping updates, the Google Sheets and the alarms, so the whole order-to-cash path is now
+              plain, tested code reading and writing the one database. One small n8n workflow is left.
             </p>
           </div>
           <ul class="metrics">
@@ -491,6 +498,156 @@
             </div>
           </div>
           <ul class="chips"><li>Node.js</li><li>Vercel Functions</li><li>Postgres</li><li>Stripe API</li><li>QuickBooks API</li><li>SignatureAPI</li><li>Gmail API</li><li>SMS</li><li>pdf-lib</li><li>Web Push</li></ul>
+        </article>
+
+        <!-- Customer portal -->
+        <article class="case pane reveal" id="portal" data-file="portal/README.md">
+          <div class="case-head">
+            <span class="tag tag-wip">built · behind a switch</span>
+            <p class="feature-label">Customers · web app · Nov 2026</p>
+            <h3>The customer portal</h3>
+            <p class="case-lede">
+              A place for clinics to see their orders, pay, sign up and ask for a reorder, at renellence.com/portal.
+              It runs on the same database and engine as the reps' apps, and goes live for every customer with one
+              setting, so today's links and forms keep working until then.
+            </p>
+          </div>
+          <ul class="metrics">
+            <li><b>0</b><span>passwords: sign-in is a code by email</span></li>
+            <li><b>1</b><span>switch moves every customer over</span></li>
+            <li><b>read-only</b><span>its own database login</span></li>
+          </ul>
+          <div class="case-grid">
+            <div class="point">
+              <h4>Home that says what's next</h4>
+              <p>An amount-owed hero with the one thing to do floating over it, an order tracker, product photos, documents to download and "Ask your rep to reorder".</p>
+            </div>
+            <div class="point">
+              <h4>Sign-up as a guided welcome</h4>
+              <p>One question per screen, then the agreement to sign and an optional card, running the existing onboarding form's checks and signing inside the portal.</p>
+            </div>
+            <div class="point">
+              <h4>Sign-in built to be attacked</h4>
+              <p>Email codes and sessions with limits, an access log, alerts, a kill switch that signs everyone out, Cloudflare Turnstile once an address asks for too many codes, and its own engine secret good only for the portal's actions.</p>
+            </div>
+            <div class="point">
+              <h4>Checked on every push</h4>
+              <p>Security headers from an OWASP ZAP scan of the live portal, and a secret scan of the built apps that blocks the deploy if a key ever slips in.</p>
+            </div>
+            <div class="point">
+              <h4>Staff can see what customers see</h4>
+              <p>"View as" any customer, read-only and logged, so a rep can walk a clinic through a screen without guessing.</p>
+            </div>
+            <div class="point">
+              <h4>Emails in the same design</h4>
+              <p>Every customer email redrawn to match: a navy band with the brand art, product photos, and the customer's own language and title.</p>
+            </div>
+          </div>
+          <ul class="chips"><li>React</li><li>Vite</li><li>Postgres</li><li>Email codes</li><li>Cloudflare Turnstile</li><li>OWASP ZAP</li><li>GitHub Actions</li></ul>
+        </article>
+
+        <!-- Ads and leads -->
+        <article class="case pane reveal" id="ads" data-file="ads/README.md">
+          <div class="case-head">
+            <span class="tag tag-live">in production</span>
+            <p class="feature-label">Marketing · Meta ads to the rep's phone</p>
+            <h3>From ad to the right rep, in minutes</h3>
+            <p class="case-lede">
+              Meta ads are made, watched and paid off inside Edge. A lead from a form is routed by postal code to the
+              rep who covers that area and lands on their phone, and every campaign shows not just leads but who became
+              a customer.
+            </p>
+          </div>
+          <ul class="metrics">
+            <li><b>5 min</b><span>from a form to the rep's phone</span></li>
+            <li><b>by postal code</b><span>every lead routed to its territory</span></li>
+            <li><b>off</b><span>every new ad starts switched off</span></li>
+          </ul>
+          <div class="case-grid">
+            <div class="point">
+              <h4>Make an ad without Ads Manager</h4>
+              <p>Goal, provinces, audience (lookalikes, people who engaged, saved interests), budget and dates, then images, a video or a recent Instagram post. It is made in Meta switched off, with a preview of how it shows.</p>
+            </div>
+            <div class="point">
+              <h4>Claude writes and checks</h4>
+              <p>Four takes on the text and headline from a one-line brief, in English or French, and a check of each image that scores it and says what to fix before money is spent.</p>
+            </div>
+            <div class="point">
+              <h4>Results that reach the CRM</h4>
+              <p>Reach, spend and cost per lead next to the people each campaign brought in: new to the company or already known, and who has since ordered.</p>
+            </div>
+            <div class="point">
+              <h4>Leads routed by where they are</h4>
+              <p>Every lead form on the company's Pages is read. The postal code (even typed with an O for a 0) and province pick the rep; a person who fills a form again is re-routed by location and flagged as returning.</p>
+            </div>
+            <div class="point">
+              <h4>Told once, everywhere</h4>
+              <p>The rep gets a text on their work line and the lead at the top of their phone app; head office gets a phone alert and an hourly digest of new leads by ad and rep.</p>
+            </div>
+          </div>
+          <ul class="chips"><li>Meta Marketing API</li><li>Lead Ads</li><li>Claude</li><li>Quo SMS</li><li>Web Push</li><li>Postgres</li></ul>
+        </article>
+
+        <!-- Weekly planner -->
+        <article class="case pane reveal" id="planner" data-file="planner/README.md">
+          <div class="case-head">
+            <span class="tag tag-live">in production</span>
+            <p class="feature-label">Sales process · weekly check-in</p>
+            <h3>A Friday check-in that plans the week</h3>
+            <p class="case-lede">
+              Every Friday each rep closes their week and plans the next in Edge. Claude suggests who to visit and who
+              to call; the rep places the visits on days; and the same plan drives the rep's phone, the manager's
+              1-on-1 and a Friday report.
+            </p>
+          </div>
+          <ul class="metrics">
+            <li><b>7 · 20</b><span>visits and calls Claude plans within</span></li>
+            <li><b>1</b><span>plan shared by Pulse, Edge and Compass</span></li>
+            <li><b>4 p.m.</b><span>Friday report to the sales manager</span></li>
+          </ul>
+          <div class="case-grid">
+            <div class="point">
+              <h4>Suggestions that stay honest</h4>
+              <p>Claude's picks fit each rep's limits and areas; once the rep has touched an account since, its suggestion falls back to the plain rules.</p>
+            </div>
+            <div class="point">
+              <h4>Plan the week</h4>
+              <p>Visits get a day, with each card's city on it; a meeting already booked sits on its day; calls stay the week's list. The rep's phone then shows what's planned, done and not done.</p>
+            </div>
+            <div class="point">
+              <h4>The 1-on-1 reads it</h4>
+              <p>Compass opens on last week's visits with a decision for each one missed, then this week's plan, the bonus target and the forecast by clinic.</p>
+            </div>
+            <div class="point">
+              <h4>Voice notes kept</h4>
+              <p>Spoken visit notes are written up by AI and the recording is kept in Google Drive, playable by managers right in the app.</p>
+            </div>
+          </div>
+          <ul class="chips"><li>Claude</li><li>React</li><li>Postgres</li><li>Google Drive API</li><li>Google Calendar</li></ul>
+        </article>
+
+        <!-- Website assistant -->
+        <article class="case pane reveal" id="assistant" data-file="assistant/README.md">
+          <div class="case-head">
+            <span class="tag tag-wip">on a test site</span>
+            <p class="feature-label">AI · renellence.com chat</p>
+            <h3>A website assistant that knows when to hand off</h3>
+            <p class="case-lede">
+              A chat bubble for renellence.com where Claude answers only from a written knowledge file, and when it
+              can't help, takes the visitor's details for the team instead of guessing.
+            </p>
+          </div>
+          <div class="case-grid">
+            <div class="point">
+              <h4>One source of truth</h4>
+              <p>The knowledge file is drafted from the live site and reviewed line by line; it overrides anything a visitor types.</p>
+            </div>
+            <div class="point">
+              <h4>Cheap to run</h4>
+              <p>Prompt caching on every turn, so the knowledge and the chat so far are re-read at a tenth of the price, with its own key and spend cap.</p>
+            </div>
+          </div>
+          <ul class="chips"><li>Claude API</li><li>Prompt caching</li><li>React</li></ul>
         </article>
 
         <!-- Rebuild and code budgets -->
@@ -702,6 +859,7 @@
               <li><strong>Reliability:</strong> built monitors for automation errors (hourly) and stuck orders (daily), and handled production incidents end to end, such as an expired payment key: fixed the connection, reprocessed the affected order from scratch and audited the impact.</li>
               <li><strong>Security:</strong> led the response to an October 2026 malware incident (company-wide key resets and security reviews of laptops, Google Workspace, GitHub, Vercel, Stripe, n8n, Shopify, Supabase and Meta), then built <strong>Renellence Shield</strong>, an endpoint detection and response system: a laptop agent that contains credential theft in about 8 seconds, live download inspection, cloud account monitoring, signed admin commands and a one-button company lockdown.</li>
               <li><strong>Testing:</strong> wrote 240 test files (4,500+ assertions) with a 90% coverage gate, rep-against-rep access tests and real-data test runs, plus 118 tests for Shield.</li>
+              <li><strong>Customers and marketing:</strong> built a customer portal (email-code sign-in with rate limits, Turnstile, a kill switch, ZAP-scanned headers and a blocking secret scan), Meta ads made and tracked from Edge with Claude-written copy and image checks, and lead routing by postal code to each rep's phone; plus a Friday check-in where Claude plans each rep's visits and calls.
             </ul>
             <a class="link-arrow" href="#renellence">more detail above <span aria-hidden="true">↑</span></a>
           </div>
