@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=15">
+  <link rel="stylesheet" href="styles.css?v=16">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -135,8 +135,7 @@
         <!-- The database -->
         <article class="case pane reveal" id="database" data-file="database/schema.sql">
           <div class="case-head">
-            <span class="tag tag-live">in production</span>
-            <p class="feature-label">Relational database · Supabase Postgres</p>
+            <div class="card-meta"><p class="feature-label">Relational database · Supabase Postgres</p><span class="tag tag-live">in production</span></div>
             <h3>One database for the whole company</h3>
             <p class="case-lede">
               Customers, clinics, orders, payments, calls, emails, signatures, forecasts and 1-on-1s used to be
@@ -186,8 +185,7 @@
         <!-- How data moves -->
         <article class="case pane reveal" id="dataflow" data-file="data-flow/README.md">
           <div class="case-head">
-            <span class="tag tag-live">in production</span>
-            <p class="feature-label">Integrations · leaving HubSpot</p>
+            <div class="card-meta"><p class="feature-label">Integrations · leaving HubSpot</p><span class="tag tag-live">in production</span></div>
             <h3>How data moves through the company</h3>
             <p class="case-lede">
               Every app reads the one database. Data comes in through a few doors, each written straight into it,
@@ -261,8 +259,7 @@
         <!-- The three apps -->
         <article class="case pane reveal" id="apps" data-file="apps/pulse-edge-compass.tsx">
           <div class="case-head">
-            <span class="tag tag-live">in use</span>
-            <p class="feature-label">Product &amp; UI</p>
+            <div class="card-meta"><p class="feature-label">Product &amp; UI</p><span class="tag tag-live">in use</span></div>
             <h3>Pulse, Edge and Compass</h3>
             <p class="case-lede">
               Three apps that feel like one product: one dark design language, the same role avatars, and gold kept
@@ -301,7 +298,15 @@
         <!-- Pulse -->
         <article class="pane reveal" id="pulse" data-file="pulse/README.md">
           <div class="feature">
-          <div class="feature-visuals">
+<div class="feature-head">
+<div class="card-meta"><p class="feature-label">Sales · phone app (PWA) · Oct 2026</p><span class="tag tag-live">in use</span></div>
+<h3>Pulse</h3>
+<p><strong>Pulse</strong> is what Renellence's reps open on their phones between clinic visits. It answers one question, "who do I reach next?", and lets them log the visit or place the order on the spot. It reads and writes the company's one database directly, with no HubSpot behind it. I built it screen by screen from a 29-screen dark mockup, in plain JavaScript with no build step.</p>
+<ul class="metrics"><li><b>5</b><span>touches a day</span></li><li><b>50</b><span>clinics in My Fifty</span></li><li><b>29</b><span>mockup screens built</span></li><li><b>0</b><span>build steps</span></li><li><b>82</b><span>test files</span></li></ul>
+<ul class="chips"><li>JavaScript</li><li>PWA</li><li>Service worker</li><li>Web Push</li><li>Supabase Postgres</li><li>Row-level security</li><li>Supabase Auth</li><li>Gemini</li><li>n8n</li><li>Vercel</li></ul>
+<p class="feature-note">The clinics, people and amounts in the video and screenshots are made up: it's the real app running on a local copy of the database filled with demo data.</p>
+</div>
+<div class="feature-visuals">
             <figure class="feature-video">
               <video src="pulse-showcase.mp4?v=1" poster="pulse-showcase-poster.jpg?v=1" autoplay muted loop playsinline preload="metadata"
                      aria-label="A tour of Pulse on a phone: Today with the streak, the daily ring, Nell the owl and the next people to reach; the Calls list led by new ad leads; a customer's page with their order on its way; a visit logged with a typed note, then Nell's Streak saved screen; the ring full on Today; a new order for four saypha lips and two saypha volume reviewed and sent for approval; and Rewards with the quarter's commission and the race to Vienna"></video>
@@ -326,41 +331,50 @@
               </a>
             </div>
           </div>
-          <div class="feature-body">
-            <span class="tag tag-live">in use</span>
-            <p class="feature-label">Sales · phone app (PWA) · Oct 2026</p>
-            <h3>Pulse</h3>
-            <p><strong>Pulse</strong> is what Renellence's reps open on their phones between clinic visits. It answers one question, "who do I reach next?", and lets them log the visit or place the order on the spot. It reads and writes the company's one database directly, with no HubSpot behind it. I built it screen by screen from a 29-screen dark mockup, in plain JavaScript with no build step.</p>
-
-            <h4 class="md-h"><span class="tok-com">##</span> Today, worked out from the records</h4>
-            <p>Today ranks the people to reach: new ad leads first for their first 24 hours, then the follow-ups the rep promised, then clinics <strong>going cold</strong> (30 days with no order or visit). Calls and visits are separate lists. Above them sit the day's ring (five a day, and an order counts as two), a weekday streak that weekends, holidays and time off never break, and the rep's <strong>My Fifty</strong> count toward 50 clinics. None of it is stored: the list, the streak and "going cold" are worked out from the records on every load.</p>
-
-            <h4 class="md-h"><span class="tok-com">##</span> Logging in seconds</h4>
-            <p>Call and Text open the phone system's app. Afterwards a sheet asks whether it happened and takes a quick note, said or typed. Spoken notes are written up by Gemini using the person's and clinic's details, and a <code>Next:</code> line becomes the follow-up task (tomorrow, unless the note names a day). Meeting the day's goal brings up Nell, the team's owl, with "Streak saved".</p>
-
-            <h4 class="md-h"><span class="tok-com">##</span> An order from the parking lot</h4>
-            <p>Products are grouped the way reps think of them, with quantities, free items and price choices; the review shows where it ships and how it's paid (card on file or wire). <strong>Send for approval</strong> saves the order the moment it's tapped and hands it to the approval workflow with an idempotency key, so a resend never makes a second order. Approval, e-signature, the Stripe charge or pay link, the QuickBooks invoice and shipping then run without anyone re-typing it.</p>
-
-            <h4 class="md-h"><span class="tok-com">##</span> Wins, not points</h4>
-            <p>Rewards shows the commission already earned this quarter, split into new orders and reorders, a "Cha-ching" list of every paid order, and a quarter-long race to Vienna. Gold appears only on real wins, and logging alone is never rewarded.</p>
-
-            <h4 class="md-h"><span class="tok-com">##</span> Built for phones</h4>
-            <ul class="bullets">
+</div>
+<div class="feature-details">
+<div class="detail">
+<h4 class="md-h"><span class="tok-com">##</span> Today, worked out from the records</h4>
+<p>Today ranks the people to reach: new ad leads first for their first 24 hours, then the follow-ups the rep promised, then clinics <strong>going cold</strong> (30 days with no order or visit). Calls and visits are separate lists.</p>
+<p>Above them sit the day's ring (five a day, and an order counts as two), a weekday streak that weekends, holidays and time off never break, and the rep's <strong>My Fifty</strong> count toward 50 clinics. None of it is stored: the list, the streak and "going cold" are worked out from the records on every load.</p>
+</div>
+<div class="detail">
+<h4 class="md-h"><span class="tok-com">##</span> Logging in seconds</h4>
+<p>Call and Text open the phone system's app. Afterwards a sheet asks whether it happened and takes a quick note, said or typed. Spoken notes are written up by Gemini using the person's and clinic's details, and a <code>Next:</code> line becomes the follow-up task (tomorrow, unless the note names a day). Meeting the day's goal brings up Nell, the team's owl, with "Streak saved".</p>
+</div>
+<div class="detail">
+<h4 class="md-h"><span class="tok-com">##</span> An order from the parking lot</h4>
+<p>Products are grouped the way reps think of them, with quantities, free items and price choices; the review shows where it ships and how it's paid (card on file or wire). <strong>Send for approval</strong> saves the order the moment it's tapped and hands it to the approval workflow with an idempotency key, so a resend never makes a second order.</p>
+<p>Approval, e-signature, the Stripe charge or pay link, the QuickBooks invoice and shipping then run without anyone re-typing it.</p>
+</div>
+<div class="detail">
+<h4 class="md-h"><span class="tok-com">##</span> Wins, not points</h4>
+<p>Rewards shows the commission already earned this quarter, split into new orders and reorders, a "Cha-ching" list of every paid order, and a quarter-long race to Vienna. Gold appears only on real wins, and logging alone is never rewarded.</p>
+</div>
+<div class="detail">
+<h4 class="md-h"><span class="tok-com">##</span> Built for phones</h4>
+<ul class="bullets">
               <li>Installable from the browser, with <strong>web push</strong> for new leads, the morning summary and wins.</li>
               <li>Google sign-in limited to company accounts with an active user row; <strong>row-level security</strong> keeps each rep to their own customers, tested rep against rep.</li>
               <li>Every screen is checked at 390 px wide, and <strong>82 test files</strong> (unit and database) run against a separate test database, never production.</li>
             </ul>
-            <ul class="metrics"><li><b>5</b><span>touches a day</span></li><li><b>50</b><span>clinics in My Fifty</span></li><li><b>29</b><span>mockup screens built</span></li><li><b>0</b><span>build steps</span></li><li><b>82</b><span>test files</span></li></ul>
-            <ul class="chips"><li>JavaScript</li><li>PWA</li><li>Service worker</li><li>Web Push</li><li>Supabase Postgres</li><li>Row-level security</li><li>Supabase Auth</li><li>Gemini</li><li>n8n</li><li>Vercel</li></ul>
-            <p class="feature-note">The clinics, people and amounts in the video and screenshots are made up: it's the real app running on a local copy of the database filled with demo data.</p>
-          </div>
-          </div>
+</div>
+</div>
+
         </article>
 
         <!-- Edge -->
         <article class="pane reveal" id="edge" data-file="edge/README.md">
           <div class="feature">
-          <div class="feature-visuals">
+<div class="feature-head">
+<div class="card-meta"><p class="feature-label">Sales · desktop platform · live Nov 2026</p><span class="tag tag-live">in production</span></div>
+<h3>Edge</h3>
+<p><strong>Edge</strong> is the desktop side, where reps plan the month and keep every account moving. The new Edge, live since November 2, 2026, is a full redesign in React and Vite on the same database as Pulse. It replaced an older Edge built on HubSpot; the new one keeps its own records in the database.</p>
+<ul class="metrics"><li><b>1</b><span>API function</span></li><li><b>4</b><span>steps every Friday</span></li><li><b>6</b><span>order stages tracked</span></li></ul>
+<ul class="chips"><li>React</li><li>Vite</li><li>React Router</li><li>Node.js</li><li>Supabase Postgres</li><li>Row-level security</li><li>Vercel</li><li>n8n</li></ul>
+<p class="feature-note">The clinics, people and amounts in the video and screenshots are made up: it's the real app running on a local copy of the database filled with demo data.</p>
+</div>
+<div class="feature-visuals">
             <figure class="feature-video">
               <video src="edge-showcase.mp4?v=1" poster="edge-showcase-poster.jpg?v=1" autoplay muted loop playsinline preload="metadata"
                      aria-label="A tour of Edge in the browser: the home page with the November forecast, commission earned, My Fifty as fifty dots and the stuck accounts; the Forecast page month by month; Customers sorted by what they need; Dr. Maya Patel's page with her order's progress, badges and activity; the Friday check-in's forecast changes with a reason for each; Events with seats and invites; and Rewards"></video>
@@ -385,84 +399,82 @@
               </a>
             </div>
           </div>
-          <div class="feature-body">
-            <span class="tag tag-live">in production</span>
-            <p class="feature-label">Sales · desktop platform · live Nov 2026</p>
-            <h3>Edge</h3>
-            <p><strong>Edge</strong> is the desktop side, where reps plan the month and keep every account moving. The new Edge, live since November 2, 2026, is a full redesign in React and Vite on the same database as Pulse. It replaced an older Edge built on HubSpot; the new one keeps its own records in the database.</p>
-
-            <h4 class="md-h"><span class="tok-com">##</span> A forecast-first home</h4>
-            <p>Home opens on the month's forecast against what's already ordered, split into ordered, still to come and late, with the commission earned and what's still "on the table" if the forecasts land. My Fifty is drawn as fifty dots, and accounts that are <strong>stuck</strong> (waiting for a signature, a payment, shipping or a first order) are grouped so the next move is obvious. The greeting counts the clinics growing "because of you", never the ones slipping.</p>
-
-            <h4 class="md-h"><span class="tok-com">##</span> Every account, month by month</h4>
-            <p>The Forecast page lays each account across this month, the next two and later: what the clinic is expected to order, when, and what it earns the rep. Orders tick forecasts off as they land, and anything past its date turns red until it's moved or dropped.</p>
-
-            <h4 class="md-h"><span class="tok-com">##</span> One customer, one page</h4>
-            <p>A customer's page holds their stage (lead, candidate, My Fifty), what they've bought, the next forecast, badges for each product line they order, and a live tracker for the open order (placed, approved, payment, preparing, shipped, delivered) with a one-click pay-link resend. Below is one timeline of calls, visits, notes, events and orders, whichever app or feed they came from.</p>
-
-            <h4 class="md-h"><span class="tok-com">##</span> The Friday check-in</h4>
-            <p>Every week reps go through four steps: update the forecast, move or drop anything late and say why (the clinic's timing, still has stock, budget, can't reach the decision-maker…), sort their accounts, and submit. The answers feed the manager's 1-on-1 in Compass, and the focus agreed there shows up on the rep's Edge home.</p>
-
-            <h4 class="md-h"><span class="tok-com">##</span> Next: the manager side</h4>
-            <p>A manager area is being built now: the team's forecast and paid by rep, a queue of accounts that need someone, customer reassignment and onboarding, on the same screens and data the reps use.</p>
-
-            <h4 class="md-h"><span class="tok-com">##</span> Built so it can't misfire</h4>
-            <ul class="bullets">
+</div>
+<div class="feature-details">
+<div class="detail">
+<h4 class="md-h"><span class="tok-com">##</span> A forecast-first home</h4>
+<p>Home opens on the month's forecast against what's already ordered, split into ordered, still to come and late, with the commission earned and what's still "on the table" if the forecasts land.</p>
+<p>My Fifty is drawn as fifty dots, and accounts that are <strong>stuck</strong> (waiting for a signature, a payment, shipping or a first order) are grouped so the next move is obvious. The greeting counts the clinics growing "because of you", never the ones slipping.</p>
+</div>
+<div class="detail">
+<h4 class="md-h"><span class="tok-com">##</span> Every account, month by month</h4>
+<p>The Forecast page lays each account across this month, the next two and later: what the clinic is expected to order, when, and what it earns the rep. Orders tick forecasts off as they land, and anything past its date turns red until it's moved or dropped.</p>
+</div>
+<div class="detail">
+<h4 class="md-h"><span class="tok-com">##</span> One customer, one page</h4>
+<p>A customer's page holds their stage (lead, candidate, My Fifty), what they've bought, the next forecast, badges for each product line they order, and a live tracker for the open order (placed, approved, payment, preparing, shipped, delivered) with a one-click pay-link resend. Below is one timeline of calls, visits, notes, events and orders, whichever app or feed they came from.</p>
+</div>
+<div class="detail">
+<h4 class="md-h"><span class="tok-com">##</span> The Friday check-in</h4>
+<p>Every week reps go through four steps: update the forecast, move or drop anything late and say why (the clinic's timing, still has stock, budget, can't reach the decision-maker…), sort their accounts, and submit. The answers feed the manager's 1-on-1 in Compass, and the focus agreed there shows up on the rep's Edge home.</p>
+</div>
+<div class="detail">
+<h4 class="md-h"><span class="tok-com">##</span> Next: the manager side</h4>
+<p>A manager area is being built now: the team's forecast and paid by rep, a queue of accounts that need someone, customer reassignment and onboarding, on the same screens and data the reps use.</p>
+</div>
+<div class="detail">
+<h4 class="md-h"><span class="tok-com">##</span> Built so it can't misfire</h4>
+<ul class="bullets">
               <li>The whole API is <strong>one serverless function</strong> (reads by <code>?op=</code>, writes by <code>{op}</code>), which keeps it under Vercel's 12-function limit.</li>
               <li>Until it went live, a <strong>sandbox guard</strong> held every outgoing request that would change something outside Edge (n8n, Stripe, Shopify, Meta, Gmail) in an outbox table, so the redesign was tested on real data without sending anything.</li>
               <li>Events, expenses and marketing requests live in the same database, so the event that produced an order and the lunch that went with it stay linked to the customer.</li>
             </ul>
-            <ul class="metrics"><li><b>1</b><span>API function</span></li><li><b>4</b><span>steps every Friday</span></li><li><b>6</b><span>order stages tracked</span></li></ul>
-            <ul class="chips"><li>React</li><li>Vite</li><li>React Router</li><li>Node.js</li><li>Supabase Postgres</li><li>Row-level security</li><li>Vercel</li><li>n8n</li></ul>
-            <p class="feature-note">The clinics, people and amounts in the video and screenshots are made up: it's the real app running on a local copy of the database filled with demo data.</p>
-          </div>
-          </div>
+</div>
+</div>
+
         </article>
 
         <!-- Psychology + tests -->
-        <div class="case-pair">
-          <article class="case pane reveal" id="psychology" data-file="apps/motivation.md">
+        <article class="case pane reveal" id="psychology" data-file="apps/motivation.md">
             <p class="feature-label">Behavioural design</p>
             <h3>The psychology in the UI</h3>
             <p>Pulse and Edge are meant to make reps want to open them. Each motivator is a known principle, used carefully:</p>
-            <div class="practices">
-              <div>
-                <b>Goal gradient</b>
-                <p>A daily ring of five calls or visits, where an order counts as two, so the ring speeds up as a win gets closer.</p>
-              </div>
-              <div>
-                <b>Loss aversion, forgiven</b>
-                <p>A weekday streak and a 3 pm nudge to keep it, but weekends, holidays and time off never break it.</p>
-              </div>
-              <div>
-                <b>Positive framing</b>
-                <p>Each rep's 50 clinics show as dots: Spoiled, Almost there, Going cold, Open spot. Going cold reads as "win them back", never as blame.</p>
-              </div>
-              <div>
-                <b>Less choice, more action</b>
-                <p>Today lists five people, in priority order, rather than the whole book.</p>
-              </div>
-              <div>
-                <b>Variable rewards</b>
-                <p>Nell's Jackpot is a surprise, at most once a day, and Payday shows the commission already on its way.</p>
-              </div>
-              <div>
-                <b>Isolation effect</b>
-                <p>Gold appears only on real wins, so it always stands out. No points or XP, and logging alone is never rewarded.</p>
-              </div>
-              <div>
-                <b>Recognition first</b>
-                <p>Compass opens every 1-on-1 on the rep's wins before any numbers. Leaderboards show the top three and your own row, not the bottom.</p>
-              </div>
-            </div>
+            <div class="case-grid">
+<div class="point">
+<h4>Goal gradient</h4>
+<p>A daily ring of five calls or visits, where an order counts as two, so the ring speeds up as a win gets closer.</p>
+</div>
+<div class="point">
+<h4>Loss aversion, forgiven</h4>
+<p>A weekday streak and a 3 pm nudge to keep it, but weekends, holidays and time off never break it.</p>
+</div>
+<div class="point">
+<h4>Positive framing</h4>
+<p>Each rep's 50 clinics show as dots: Spoiled, Almost there, Going cold, Open spot. Going cold reads as "win them back", never as blame.</p>
+</div>
+<div class="point">
+<h4>Less choice, more action</h4>
+<p>Today lists five people, in priority order, rather than the whole book.</p>
+</div>
+<div class="point">
+<h4>Variable rewards</h4>
+<p>Nell's Jackpot is a surprise, at most once a day, and Payday shows the commission already on its way.</p>
+</div>
+<div class="point">
+<h4>Isolation effect</h4>
+<p>Gold appears only on real wins, so it always stands out. No points or XP, and logging alone is never rewarded.</p>
+</div>
+<div class="point">
+<h4>Recognition first</h4>
+<p>Compass opens every 1-on-1 on the rep's wins before any numbers. Leaderboards show the top three and your own row, not the bottom.</p>
+</div>
+</div>
           </article>
-        </div>
 
         <!-- The engine -->
         <article class="case pane reveal" id="engine" data-file="engine/README.md">
           <div class="case-head">
-            <span class="tag tag-live">in production</span>
-            <p class="feature-label">Back end · replaced n8n</p>
+            <div class="card-meta"><p class="feature-label">Back end · replaced n8n</p><span class="tag tag-live">in production</span></div>
             <h3>The engine</h3>
             <p class="case-lede">
               One Node service that does everything the apps can't do themselves: every call to an outside service,
@@ -508,8 +520,7 @@
         <!-- Customer portal -->
         <article class="case pane reveal" id="portal" data-file="portal/README.md">
           <div class="case-head">
-            <span class="tag tag-wip">built · behind a switch</span>
-            <p class="feature-label">Customers · web app · Nov 2026</p>
+            <div class="card-meta"><p class="feature-label">Customers · web app · Nov 2026</p><span class="tag tag-wip">built · behind a switch</span></div>
             <h3>The customer portal</h3>
             <p class="case-lede">
               A place for clinics to see their orders, pay, sign up and ask for a reorder, at renellence.com/portal.
@@ -554,8 +565,7 @@
         <!-- Ads and leads -->
         <article class="case pane reveal" id="ads" data-file="ads/README.md">
           <div class="case-head">
-            <span class="tag tag-live">in production</span>
-            <p class="feature-label">Marketing · Meta ads to the rep's phone</p>
+            <div class="card-meta"><p class="feature-label">Marketing · Meta ads to the rep's phone</p><span class="tag tag-live">in production</span></div>
             <h3>From ad to the right rep, in minutes</h3>
             <p class="case-lede">
               Meta ads are made, watched and paid off inside Edge. A lead from a form is routed by postal code to the
@@ -596,8 +606,7 @@
         <!-- Weekly planner -->
         <article class="case pane reveal" id="planner" data-file="planner/README.md">
           <div class="case-head">
-            <span class="tag tag-live">in production</span>
-            <p class="feature-label">Sales process · weekly check-in</p>
+            <div class="card-meta"><p class="feature-label">Sales process · weekly check-in</p><span class="tag tag-live">in production</span></div>
             <h3>A Friday check-in that plans the week</h3>
             <p class="case-lede">
               Every Friday each rep closes their week and plans the next in Edge. Claude suggests who to visit and who
@@ -634,8 +643,7 @@
         <!-- Website assistant -->
         <article class="case pane reveal" id="assistant" data-file="assistant/README.md">
           <div class="case-head">
-            <span class="tag tag-wip">on a test site</span>
-            <p class="feature-label">AI · renellence.com chat</p>
+            <div class="card-meta"><p class="feature-label">AI · renellence.com chat</p><span class="tag tag-wip">on a test site</span></div>
             <h3>A website assistant that knows when to hand off</h3>
             <p class="case-lede">
               A chat bubble for renellence.com where Claude answers only from a written knowledge file, and when it
@@ -658,8 +666,7 @@
         <!-- Rebuild and code budgets -->
         <article class="case pane reveal" id="rebuild" data-file="rebuild/CLAUDE.md">
           <div class="case-head">
-            <span class="tag tag-live">in production</span>
-            <p class="feature-label">Architecture · rebuild and debloat</p>
+            <div class="card-meta"><p class="feature-label">Architecture · rebuild and debloat</p><span class="tag tag-live">in production</span></div>
             <h3>Rebuilt lean, with code budgets</h3>
             <p class="case-lede">
               Pulse, Edge, Compass, the onboarding form and the engine were rebuilt side by side in one repository,
@@ -704,8 +711,7 @@
         <!-- Test suite -->
         <article class="case pane reveal" id="test-suite" data-file="test-suite/TESTING.md">
           <div class="case-head">
-            <span class="tag tag-live">in use</span>
-            <p class="feature-label">Quality · CI/CD</p>
+            <div class="card-meta"><p class="feature-label">Quality · CI/CD</p><span class="tag tag-live">in use</span></div>
             <h3>A five-layer test suite, with Claude testing the real UI</h3>
             <p class="case-lede">
               Four layers are code and run the same way every time; the fifth is Claude using the live apps in Chrome
@@ -757,7 +763,15 @@
         <!-- Renellence Shield -->
         <article class="pane reveal" id="shield" data-file="shield/README.md">
           <div class="feature">
-          <div class="feature-visuals">
+<div class="feature-head">
+<div class="card-meta"><p class="feature-label">Security · endpoint detection &amp; response · Nov 2026</p><span class="tag tag-live">in production</span></div>
+<h3>Renellence Shield</h3>
+<p>In October 2026 malware got onto a company laptop and every key the company used had to be reset. Afterwards I built <strong>Shield</strong>, Renellence's own security system, so that the next attempt gets caught in seconds instead of found days later: an agent on every company laptop, a cloud side that watches the company's accounts, and a signed admin console with a red button.</p>
+<ul class="metrics"><li><b>~8 s</b><span>theft attempt to isolation</span></li><li><b>43</b><span>safeguards</span></li><li><b>1</b><span>button to lock down</span></li><li><b>2</b><span>admins, key + TOTP</span></li><li><b>118</b><span>tests</span></li><li><b>0</b><span>unsigned commands run</span></li></ul>
+<ul class="chips"><li>PowerShell</li><li>Windows security auditing</li><li>Event log streaming</li><li>Windows Firewall</li><li>PE parsing</li><li>WinForms</li><li>Electron</li><li>Supabase Postgres</li><li>pg_cron</li><li>n8n</li><li>ECDSA / HMAC</li><li>TOTP</li><li>Telegram Bot API</li><li>Pester</li></ul>
+<p class="feature-note">The laptops, people and alerts in these screenshots are made up; the screens are the real console, popup and emails.</p>
+</div>
+<div class="feature-visuals">
             <figure class="feature-visual">
               <a href="shield-console-laptops.webp?v=1" target="_blank" rel="noopener"><img src="shield-console-laptops.webp?v=1" alt="The Shield console's Laptops tab: four company laptops with owner, status, network and alerts; one is isolated with a critical alert and a Release button, and the red Emergency panel with Lock everything and Run a drill sits on the left" loading="lazy"></a>
               <figcaption>The admin console: every laptop, its network state and open alerts, with the red button on the left.</figcaption>
@@ -781,41 +795,48 @@
               </a>
             </div>
           </div>
-          <div class="feature-body">
-            <span class="tag tag-live">in production</span>
-            <p class="feature-label">Security · endpoint detection &amp; response · Nov 2026</p>
-            <h3>Renellence Shield</h3>
-            <p>In October 2026 malware got onto a company laptop and every key the company used had to be reset. Afterwards I built <strong>Shield</strong>, Renellence's own security system, so that the next attempt gets caught in seconds instead of found days later: an agent on every company laptop, a cloud side that watches the company's accounts, and a signed admin console with a red button.</p>
-
-            <h4 class="md-h"><span class="tok-com">##</span> Tripwires, not guesses</h4>
-            <p>Most of what Shield watches are things nobody innocent touches. Windows' own auditing is switched on for the browsers' saved passwords and cookies, for developer secrets (<code>.env</code> files, GitHub, npm and cloud tokens, SSH keys), for planted bait files that look like old password notes, and for fake ledgers that act as <strong>ransomware canaries</strong>. A resident watcher reads the Security log <strong>as each event is written</strong>, so a touch is judged within a second or two instead of at the next scan.</p>
-            <p>It also reads <strong>every program start with its command line</strong>, looking for the moves real attacks make: credential dumping, built-in Windows tools abused to download or run code, ClickFix ("paste this to prove you're human"), a Word file or browser starting a shell, bursts of reconnaissance commands, and new persistence in coding tools (MCP servers, editor tasks, git hooks). Rules only fire when the matching program is the one running, so searching for a tool's name never trips them.</p>
-
-            <h4 class="md-h"><span class="tok-com">##</span> Contained in about 8 seconds</h4>
-            <p>When a program trips a wire, Shield <strong>kills it</strong> (only if that process ID still belongs to that program), <strong>cuts the laptop off the internet</strong> with firewall rules that keep only its own line to the console, and pages both admins on Telegram and email. In testing, a fake stealer reading a <code>.env</code> file was killed and the laptop isolated 8 seconds after the read. An admin checks the laptop and releases it from the console. A person opening a bait file by hand is paged about but never cut off.</p>
-
-            <h4 class="md-h"><span class="tok-com">##</span> Every download checked on arrival</h4>
-            <p>A file-system watcher on every drive inspects each program, script, archive, disk image and Office file about two seconds after it finishes writing. It checks signatures, programs dressed up as documents, DLL side-loading (a signed program next to an unsigned DLL it imports, found by parsing the PE import table), scripts that fetch and run code, macros and OneNote traps. Archives are unpacked into a locked folder and checked inside. Dangerous files are <strong>held</strong> with a deny rule so they can't open, and the person sees a branded warning with one safe choice. Code being edited in a project folder is left alone.</p>
-
-            <h4 class="md-h"><span class="tok-com">##</span> The console and the red button</h4>
-            <p>A Windows desktop app (Electron, auto-updating) for the two admins, each signing in with their own key and an authenticator code. It lists laptops, alerts, activity and connected services, and a Features tab explains all 43 safeguards in plain words. The <strong>red button</strong> needs one admin and a fresh code: it isolates every laptop, signs everyone out of Google and revokes app tokens, pauses every automation except Shield's own, and pages every admin. Each step is easy to undo, and a drill shows what would happen without changing anything.</p>
-
-            <h4 class="md-h"><span class="tok-com">##</span> Watching the accounts too</h4>
-            <p>Every few hours an n8n workflow checks the company's online side: changes to the domain's mail and DNS records, accounts showing up in breaches, mailbox forwarding rules and new third-party app grants, payment-account changes, new QuickBooks vendors and AI spend. A six-hour all-clear email lists what was checked, so silence never means it stopped working.</p>
-
-            <h4 class="md-h"><span class="tok-com">##</span> Built so it can't be turned against us</h4>
-            <ul class="bullets">
+</div>
+<div class="feature-details">
+<div class="detail">
+<h4 class="md-h"><span class="tok-com">##</span> Tripwires, not guesses</h4>
+<p>Most of what Shield watches are things nobody innocent touches.</p>
+<p>Windows' own auditing is switched on for the browsers' saved passwords and cookies, for developer secrets (<code>.env</code> files, GitHub, npm and cloud tokens, SSH keys), for planted bait files that look like old password notes, and for fake ledgers that act as <strong>ransomware canaries</strong>.</p>
+<p>A resident watcher reads the Security log <strong>as each event is written</strong>, so a touch is judged within a second or two instead of at the next scan.</p>
+<p>It also reads <strong>every program start with its command line</strong>, looking for the moves real attacks make: credential dumping, built-in Windows tools abused to download or run code, ClickFix ("paste this to prove you're human"), a Word file or browser starting a shell, bursts of reconnaissance commands, and new persistence in coding tools (MCP servers, editor tasks, git hooks).</p>
+<p>Rules only fire when the matching program is the one running, so searching for a tool's name never trips them.</p>
+</div>
+<div class="detail">
+<h4 class="md-h"><span class="tok-com">##</span> Contained in about 8 seconds</h4>
+<p>When a program trips a wire, Shield <strong>kills it</strong> (only if that process ID still belongs to that program), <strong>cuts the laptop off the internet</strong> with firewall rules that keep only its own line to the console, and pages both admins on Telegram and email.</p>
+<p>In testing, a fake stealer reading a <code>.env</code> file was killed and the laptop isolated 8 seconds after the read. An admin checks the laptop and releases it from the console. A person opening a bait file by hand is paged about but never cut off.</p>
+</div>
+<div class="detail">
+<h4 class="md-h"><span class="tok-com">##</span> Every download checked on arrival</h4>
+<p>A file-system watcher on every drive inspects each program, script, archive, disk image and Office file about two seconds after it finishes writing.</p>
+<p>It checks signatures, programs dressed up as documents, DLL side-loading (a signed program next to an unsigned DLL it imports, found by parsing the PE import table), scripts that fetch and run code, macros and OneNote traps. Archives are unpacked into a locked folder and checked inside.</p>
+<p>Dangerous files are <strong>held</strong> with a deny rule so they can't open, and the person sees a branded warning with one safe choice. Code being edited in a project folder is left alone.</p>
+</div>
+<div class="detail">
+<h4 class="md-h"><span class="tok-com">##</span> The console and the red button</h4>
+<p>A Windows desktop app (Electron, auto-updating) for the two admins, each signing in with their own key and an authenticator code. It lists laptops, alerts, activity and connected services, and a Features tab explains all 43 safeguards in plain words.</p>
+<p>The <strong>red button</strong> needs one admin and a fresh code: it isolates every laptop, signs everyone out of Google and revokes app tokens, pauses every automation except Shield's own, and pages every admin. Each step is easy to undo, and a drill shows what would happen without changing anything.</p>
+</div>
+<div class="detail">
+<h4 class="md-h"><span class="tok-com">##</span> Watching the accounts too</h4>
+<p>Every few hours an n8n workflow checks the company's online side: changes to the domain's mail and DNS records, accounts showing up in breaches, mailbox forwarding rules and new third-party app grants, payment-account changes, new QuickBooks vendors and AI spend. A six-hour all-clear email lists what was checked, so silence never means it stopped working.</p>
+</div>
+<div class="detail">
+<h4 class="md-h"><span class="tok-com">##</span> Built so it can't be turned against us</h4>
+<ul class="bullets">
               <li>Laptops check in with a <strong>per-device HMAC</strong> and strictly increasing timestamps, so a captured message can't be replayed.</li>
               <li>Admin commands and agent updates are <strong>ECDSA P-256 signed</strong> and verified on the laptop before anything runs, so even someone with the server can't push a fake update or command.</li>
               <li>The agent runs as SYSTEM every minute, a guardian task repairs it if it's tampered with, and the database side is a private schema reached only through narrow functions.</li>
               <li>It lives alongside the company's antivirus instead of replacing it, which took real work: detection rules are written so the antivirus doesn't quarantine Shield itself.</li>
             </ul>
-            <p>It's covered by <strong>101 agent tests</strong> (Pester) and <strong>17 database tests</strong>, and every safeguard was tried on a real laptop, with the false alarms fixed along the way.</p>
-            <ul class="metrics"><li><b>~8 s</b><span>theft attempt to isolation</span></li><li><b>43</b><span>safeguards</span></li><li><b>1</b><span>button to lock down</span></li><li><b>2</b><span>admins, key + TOTP</span></li><li><b>118</b><span>tests</span></li><li><b>0</b><span>unsigned commands run</span></li></ul>
-            <ul class="chips"><li>PowerShell</li><li>Windows security auditing</li><li>Event log streaming</li><li>Windows Firewall</li><li>PE parsing</li><li>WinForms</li><li>Electron</li><li>Supabase Postgres</li><li>pg_cron</li><li>n8n</li><li>ECDSA / HMAC</li><li>TOTP</li><li>Telegram Bot API</li><li>Pester</li></ul>
-            <p class="feature-note">The laptops, people and alerts in these screenshots are made up; the screens are the real console, popup and emails.</p>
-          </div>
-          </div>
+<p>It's covered by <strong>101 agent tests</strong> (Pester) and <strong>17 database tests</strong>, and every safeguard was tried on a real laptop, with the false alarms fixed along the way.</p>
+</div>
+</div>
+
 
           <!-- Shield's emails -->
           <div class="feature-sub" id="shield-emails">
@@ -873,19 +894,19 @@
           <div class="role-body">
             <h3>Software Engineer Co-op</h3>
             <p class="role-org">Renellence Inc.</p>
-            <ul class="bullets">
-              <li><strong>Database:</strong> designed the company's single relational database in Supabase Postgres (~30 tables, 71 foreign keys, 37 row-level security policies, 45 triggers, 59 versioned migrations), documented it in a written SOP (477 fields) and a live data dictionary, and migrated the real HubSpot, Shopify and spreadsheet history into it.</li>
-              <li><strong>Apps:</strong> built three apps on it: <strong>Pulse</strong> (reps' installable phone app with push notifications, built from a 29-screen mockup), <strong>Edge</strong> (desktop sales platform with a forecast-first home and KPI scorecard) and <strong>Compass</strong> (managers' weekly and monthly 1-on-1s), plus an admin app, using behavioural design (goal rings, forgiving streaks, a mascot) to drive daily use. The phone app and sales platform serve a 10-person sales team and contributed to a <strong>45% increase in sales</strong> after rollout.</li>
-              <li><strong>Integrations:</strong> wired n8n, Stripe, Meta leads, Gmail, the phone system and e-signatures into the database through signed webhooks and a 5-minute pg_cron tick with idempotent, replayable intake and freshness alarms; 10+ APIs in all behind one audited gateway, and HubSpot retired as the CRM.</li>
-              <li><strong>Order-to-cash:</strong> automated orders from a rep's tap through approval, e-signature, Stripe charge, QuickBooks invoice and shipping, exactly once even on retries. It has processed <strong>$1M+ in orders</strong>, on a tested Node.js engine that replaced 469 n8n workflow nodes.</li>
-              <li><strong>AI pipelines:</strong> daily deal-close probability forecasts from rep notes, a Batch API monitor that classified 2,700+ customer social posts, and Claude jobs that summarise calls and leads.</li>
-              <li><strong>Reliability:</strong> built monitors for automation errors (hourly) and stuck orders (daily), and handled production incidents end to end, such as an expired payment key: fixed the connection, reprocessed the affected order from scratch and audited the impact.</li>
-              <li><strong>Security:</strong> led the response to an October 2026 malware incident (company-wide key resets and security reviews of laptops, Google Workspace, GitHub, Vercel, Stripe, n8n, Shopify, Supabase and Meta), then built <strong>Renellence Shield</strong>, an endpoint detection and response system: a laptop agent that contains credential theft in about 8 seconds, live download inspection, cloud account monitoring, signed admin commands and a one-button company lockdown.</li>
-              <li><strong>Testing:</strong> wrote 240 test files (4,500+ assertions) with a 90% coverage gate, rep-against-rep access tests and real-data test runs, plus 118 tests for Shield.</li>
-              <li><strong>Customers and marketing:</strong> built a customer portal serving <strong>700+ customers</strong> (email-code sign-in with rate limits, Turnstile, a kill switch, ZAP-scanned headers and a blocking secret scan), Meta ads made and tracked from Edge with Claude-written copy and image checks, and lead routing by postal code to each rep's phone; plus a Friday check-in where Claude plans each rep's visits and calls.</li>
+            <ul class="labelled">
+              <li><b>Database</b><span>Designed the company's single relational database in Supabase Postgres (~30 tables, 71 foreign keys, 37 row-level security policies, 45 triggers, 59 versioned migrations), documented it in a written SOP (477 fields) and a live data dictionary, and migrated the real HubSpot, Shopify and spreadsheet history into it.</span></li>
+              <li><b>Apps</b><span>Built three apps on it: <strong>Pulse</strong> (reps' installable phone app with push notifications, built from a 29-screen mockup), <strong>Edge</strong> (desktop sales platform with a forecast-first home and KPI scorecard) and <strong>Compass</strong> (managers' weekly and monthly 1-on-1s), plus an admin app, using behavioural design (goal rings, forgiving streaks, a mascot) to drive daily use. The phone app and sales platform serve a 10-person sales team and contributed to a <strong>45% increase in sales</strong> after rollout.</span></li>
+              <li><b>Integrations</b><span>Wired n8n, Stripe, Meta leads, Gmail, the phone system and e-signatures into the database through signed webhooks and a 5-minute pg_cron tick with idempotent, replayable intake and freshness alarms; 10+ APIs in all behind one audited gateway, and HubSpot retired as the CRM.</span></li>
+              <li><b>Order-to-cash</b><span>Automated orders from a rep's tap through approval, e-signature, Stripe charge, QuickBooks invoice and shipping, exactly once even on retries. It has processed <strong>$1M+ in orders</strong>, on a tested Node.js engine that replaced 469 n8n workflow nodes.</span></li>
+              <li><b>AI pipelines</b><span>Daily deal-close probability forecasts from rep notes, a Batch API monitor that classified 2,700+ customer social posts, and Claude jobs that summarise calls and leads.</span></li>
+              <li><b>Reliability</b><span>Built monitors for automation errors (hourly) and stuck orders (daily), and handled production incidents end to end, such as an expired payment key: fixed the connection, reprocessed the affected order from scratch and audited the impact.</span></li>
+              <li><b>Security</b><span>Led the response to an October 2026 malware incident (company-wide key resets and security reviews of laptops, Google Workspace, GitHub, Vercel, Stripe, n8n, Shopify, Supabase and Meta), then built <strong>Renellence Shield</strong>, an endpoint detection and response system: a laptop agent that contains credential theft in about 8 seconds, live download inspection, cloud account monitoring, signed admin commands and a one-button company lockdown.</span></li>
+              <li><b>Testing</b><span>Wrote 240 test files (4,500+ assertions) with a 90% coverage gate, rep-against-rep access tests and real-data test runs, plus 118 tests for Shield.</span></li>
+              <li><b>Customers and marketing</b><span>Built a customer portal serving <strong>700+ customers</strong> (email-code sign-in with rate limits, Turnstile, a kill switch, ZAP-scanned headers and a blocking secret scan), Meta ads made and tracked from Edge with Claude-written copy and image checks, and lead routing by postal code to each rep's phone; plus a Friday check-in where Claude plans each rep's visits and calls.</span></li>
             </ul>
-            <a class="link-arrow" href="#renellence">more detail above <span aria-hidden="true">↑</span></a>
-            <a class="link-arrow" href="https://youtu.be/8EhZpmUhZSE" target="_blank" rel="noopener" style="margin-left:16px">watch: my time at Renellence <span aria-hidden="true">↗</span></a>
+            <div class="link-row"><a class="link-arrow" href="#renellence">more detail above <span aria-hidden="true">↑</span></a>
+            <a class="link-arrow" href="https://youtu.be/8EhZpmUhZSE" target="_blank" rel="noopener">watch: my time at Renellence <span aria-hidden="true">↗</span></a></div>
           </div>
         </article>
 
@@ -946,35 +967,45 @@
             </div>
           </div>
           <ul class="chips"><li>Python</li><li>PyTorch</li><li>OpenCV</li><li>MediaPipe</li><li>GRID corpus</li></ul>
-          <a class="link-arrow" href="https://github.com/yousefk07/silent-speech" target="_blank" rel="noopener">code on GitHub <span aria-hidden="true">↗</span></a>
+          <div class="feature-actions"><a class="btn btn-sm" href="https://github.com/yousefk07/silent-speech" target="_blank" rel="noopener">code on GitHub <span aria-hidden="true">↗</span></a></div>
         </article>
 
-        <article class="feature pane reveal" id="stress-detector" data-file="stress-detector/README.md">
-          <figure class="feature-visual">
-            <img src="stress-detector-hand.jpg?v=1" alt="A hand with kitchen-foil electrodes wrapped around two fingers, wired to a breadboard and an Arduino-compatible board on a desk" width="720" height="1280" loading="lazy">
-            <figcaption>The sensor: kitchen foil, three resistors and an Arduino-compatible board.</figcaption>
-          </figure>
-          <div class="feature-body">
-            <p class="feature-label">Machine learning + hardware · Dec 2026</p>
-            <h3>Stress Detector</h3>
-            <p>A homemade skin sensor and a neural network that tells calm from stressed. It started as an attempt at a lie detector. Nothing can reliably detect lies, but nervous fingers sweat slightly, and sweat conducts electricity.</p>
-            <ul class="metrics">
+        <article class="pane reveal" id="stress-detector" data-file="stress-detector/README.md">
+<div class="feature">
+<div class="feature-head">
+<p class="feature-label">Machine learning + hardware · Dec 2026</p>
+<h3>Stress Detector</h3>
+<p>A homemade skin sensor and a neural network that tells calm from stressed. It started as an attempt at a lie detector. Nothing can reliably detect lies, but nervous fingers sweat slightly, and sweat conducts electricity.</p>
+<ul class="metrics">
               <li><b>83%</b><span>on 5 people it had never seen</span></li>
               <li><b>65%</b><span>always answering "calm"</span></li>
               <li><b>10</b><span>people it trained on</span></li>
             </ul>
-            <h4 class="md-h"><span class="tok-com">##</span> How it works</h4>
-            <ul class="bullets">
+<ul class="chips"><li>Python</li><li>PyTorch</li><li>Arduino</li><li>C++</li><li>Signal processing</li></ul>
+<div class="feature-actions"><a class="btn btn-sm" href="https://github.com/yousefk07/stress-detector" target="_blank" rel="noopener">code on GitHub <span aria-hidden="true">↗</span></a></div>
+</div>
+<div class="feature-visuals">
+<figure class="feature-visual">
+            <img class="photo" src="stress-detector-hand.jpg?v=1" alt="A hand with kitchen-foil electrodes wrapped around two fingers, wired to a breadboard and an Arduino-compatible board on a desk" width="720" height="1280" loading="lazy">
+            <figcaption>The sensor: kitchen foil, three resistors and an Arduino-compatible board.</figcaption>
+          </figure>
+</div>
+</div>
+<div class="feature-details">
+<div class="detail">
+<h4 class="md-h"><span class="tok-com">##</span> How it works</h4>
+<ul class="bullets">
               <li>Recordings from the public WESAD study are cut into one-minute pieces and scaled to each person's own normal.</li>
               <li>A small PyTorch network, with a hand-written training loop, labels each minute calm or stressed.</li>
               <li>The foil sensor streams readings from the Arduino, so the network can also run live on me.</li>
             </ul>
-            <h4 class="md-h"><span class="tok-com">##</span> What it can't do</h4>
-            <p>It detects stress, not lies. The 83% uses each person's whole recording, and the live version hasn't been formally tested. One person's skin reacted the opposite way to most, and the network got them wrong most of the time.</p>
-            <ul class="chips"><li>Python</li><li>PyTorch</li><li>Arduino</li><li>C++</li><li>Signal processing</li></ul>
-            <a class="link-arrow" href="https://github.com/yousefk07/stress-detector" target="_blank" rel="noopener">code on GitHub <span aria-hidden="true">↗</span></a>
-          </div>
-        </article>
+</div>
+<div class="detail">
+<h4 class="md-h"><span class="tok-com">##</span> What it can't do</h4>
+<p>It detects stress, not lies. The 83% uses each person's whole recording, and the live version hasn't been formally tested. One person's skin reacted the opposite way to most, and the network got them wrong most of the time.</p>
+</div>
+</div>
+</article>
 
         <article class="case pane reveal" id="gpt-from-scratch" data-file="gpt-from-scratch/README.md">
           <div class="case-head">
@@ -1004,7 +1035,7 @@
             </div>
           </div>
           <ul class="chips"><li>Python</li><li>PyTorch</li><li>Jupyter</li><li>Embeddings</li></ul>
-          <a class="link-arrow" href="https://github.com/yousefk07/gpt-from-scratch" target="_blank" rel="noopener">code on GitHub <span aria-hidden="true">↗</span></a>
+          <div class="feature-actions"><a class="btn btn-sm" href="https://github.com/yousefk07/gpt-from-scratch" target="_blank" rel="noopener">code on GitHub <span aria-hidden="true">↗</span></a></div>
         </article>
 
         <article class="case pane reveal" id="pequalnp-proofs" data-file="pequalnp-proofs/README.md">
@@ -1030,12 +1061,24 @@
             </div>
           </div>
           <ul class="chips"><li>Lean 4</li><li>Mathlib</li><li>Node.js</li><li>GitHub Actions</li></ul>
-          <a class="link-arrow" href="https://github.com/yousefk07/pequalnp-proofs" target="_blank" rel="noopener">code on GitHub <span aria-hidden="true">↗</span></a>
+          <div class="feature-actions"><a class="btn btn-sm" href="https://github.com/yousefk07/pequalnp-proofs" target="_blank" rel="noopener">code on GitHub <span aria-hidden="true">↗</span></a></div>
         </article>
 
         <article class="pane reveal" id="nightshift" data-file="nightshift/README.md">
           <div class="feature">
-          <div class="feature-visuals">
+<div class="feature-head">
+<div class="card-meta"><p class="feature-label">Personal project · Oct 2026</p><span class="tag tag-live">live</span></div>
+<h3>Nightshift</h3>
+<p>A night shift of AI bots for small businesses. While the owner is off, the bots read the inbox, flag what matters, draft replies, chase invoices, follow up on leads and do research, then leave a morning brief on the owner's desk. Nothing that sends an email or moves money happens until the owner approves it. It's a web app and a command-line tool, running on DeepSeek, Supabase and Vercel, with live Stripe billing at <strong>nightshiftai.ca</strong>.</p>
+<ul class="metrics"><li><b>424</b><span>bots to hire</span></li><li><b>101</b><span>industry casts</span></li><li><b>35</b><span>tools</span></li><li><b>479</b><span>tests passing</span></li><li><b>56</b><span>API routes</span></li><li><b>8 s</b><span>undo on every send</span></li></ul>
+<ul class="chips"><li>Next.js 16</li><li>React 19</li><li>TypeScript</li><li>Supabase</li><li>Postgres + RLS</li><li>pg_cron</li><li>DeepSeek API</li><li>Tool calling</li><li>Stripe Billing</li><li>Resend</li><li>Web Push</li><li>OAuth 2.0</li><li>Gmail API</li><li>Microsoft Graph</li><li>QuickBooks</li><li>Xero</li><li>FreshBooks</li><li>Shopify</li><li>HubSpot</li><li>Server-sent events</li><li>Vitest</li><li>Vercel</li><li>CLI</li></ul>
+<div class="feature-actions">
+              <a class="btn btn-sm btn-primary" href="https://www.nightshiftai.ca" target="_blank" rel="noopener">open Nightshift <span aria-hidden="true">→</span></a>
+              <a class="btn btn-sm" href="https://github.com/yousefk07/nightshift" target="_blank" rel="noopener">view code</a>
+            </div>
+<p class="feature-note">The practice, the patients and the people in these screenshots are made up.</p>
+</div>
+<div class="feature-visuals">
             <figure class="feature-visual">
               <a href="nightshift-office.webp?v=1" target="_blank" rel="noopener"><img src="nightshift-office.webp?v=1" alt="Nightshift's office for a made-up dental practice: seven pixel-art bots at their desks, Mirela the front desk and Rosa from billing holding up signs saying they have drafts waiting, Theo and Molly working, the others idle with z's drifting up, and the owner's desk in the middle with 3 cards on it" loading="lazy"></a>
               <figcaption>The office, for a made-up dental practice: each bot's desk shows what it's doing, and the signs mean a draft is waiting for you.</figcaption>
@@ -1073,46 +1116,51 @@
               </a>
             </div>
           </div>
-          <div class="feature-body">
-            <p class="feature-label">Personal project · Oct 2026 · live</p>
-            <h3>Nightshift</h3>
-            <p>A night shift of AI bots for small businesses. While the owner is off, the bots read the inbox, flag what matters, draft replies, chase invoices, follow up on leads and do research, then leave a morning brief on the owner's desk. Nothing that sends an email or moves money happens until the owner approves it. It's a web app and a command-line tool, running on DeepSeek, Supabase and Vercel, with live Stripe billing at <strong>nightshiftai.ca</strong>.</p>
-
-            <h4 class="md-h"><span class="tok-com">##</span> The office</h4>
-            <p>The main screen is a pixel-art office. Every bot has a desk and a status you can read at a glance: typing while it works, a sign saying "2 drafts for you" when something is waiting, z's drifting up while it's idle until its next shift, a wobbling "I'm stuck." when a connection it needs is missing. The office lays itself out in balanced rows and scales to fit any window, so it never scrolls. Click a bot to see its last runs and what it's waiting on; click <strong>your desk</strong> for the morning brief and the numbered queue of cards.</p>
-            <p>The <strong>bot room</strong> is where the team works in the open: one bot hands a job to another ("@Rosa, Anika says she was charged twice"), @mentioning a bot gives it a job, and holds show who the team won't contact and why. Each bot also has its own <strong>chat</strong>, where its drafts appear inline with Approve and send, Edit, Ask for changes and Discard. On a phone it all becomes a list, an approvals screen and a tab bar.</p>
-            <p>The bots are cute on purpose. They hop with a little heart when you approve their work, the team waves when your desk is clear, the room's first day has three heads bobbing, and buying a plan ends with the whole team hopping under pixel confetti. Every animation is under a second, never blocks anything and turns off with the system's reduce-motion setting.</p>
-
-            <h4 class="md-h"><span class="tok-com">##</span> Made for each kind of business</h4>
-            <p>There are <strong>424 bots</strong> to hire, most of them specialists for one of <strong>101 kinds of business</strong>: recall and chair-filling for dentists, no-heat dispatch for HVAC, deposit chasing for caterers, intake for immigration lawyers. Each industry also gets its own <strong>cast</strong> for the five core jobs (inbox, research, billing, follow-ups, the brief), with their own names, job titles and words. A dental practice's inbox bot is "Mirela · Front desk", who answers patients, books appointments and treats tooth pain as urgent; an HVAC company's is "Dex · Dispatch", who treats no heat or a gas smell as urgent. The bots hand work to each other by those names, the brief has the industry's own sections ("Today's chairs", "Today's service calls"), the chat suggestions use its words, and the app's copy follows. Change the industry and the team takes the new names, except any the owner renamed.</p>
-
-            <h4 class="md-h"><span class="tok-com">##</span> Nothing goes out without your OK</h4>
-            <p>Every tool has a risk class. <strong>Quiet</strong> tools (reading, flagging, labelling, drafting) just run. <strong>Message</strong> tools (sending an email) turn into a card the owner approves, unless they've told that bot it may send on its own. <strong>Money</strong> tools (invoices, credit notes) always wait, whatever the setting. Approving starts an 8-second undo, then the card goes out.</p>
-            <ul class="bullets">
+</div>
+<div class="feature-details">
+<div class="detail">
+<h4 class="md-h"><span class="tok-com">##</span> The office</h4>
+<p>The main screen is a pixel-art office. Every bot has a desk and a status you can read at a glance: typing while it works, a sign saying "2 drafts for you" when something is waiting, z's drifting up while it's idle until its next shift, a wobbling "I'm stuck." when a connection it needs is missing.</p>
+<p>The office lays itself out in balanced rows and scales to fit any window, so it never scrolls. Click a bot to see its last runs and what it's waiting on; click <strong>your desk</strong> for the morning brief and the numbered queue of cards.</p>
+<p>The <strong>bot room</strong> is where the team works in the open: one bot hands a job to another ("@Rosa, Anika says she was charged twice"), @mentioning a bot gives it a job, and holds show who the team won't contact and why. Each bot also has its own <strong>chat</strong>, where its drafts appear inline with Approve and send, Edit, Ask for changes and Discard. On a phone it all becomes a list, an approvals screen and a tab bar.</p>
+<p>The bots are cute on purpose. They hop with a little heart when you approve their work, the team waves when your desk is clear, the room's first day has three heads bobbing, and buying a plan ends with the whole team hopping under pixel confetti. Every animation is under a second, never blocks anything and turns off with the system's reduce-motion setting.</p>
+</div>
+<div class="detail">
+<h4 class="md-h"><span class="tok-com">##</span> Made for each kind of business</h4>
+<p>There are <strong>424 bots</strong> to hire, most of them specialists for one of <strong>101 kinds of business</strong>: recall and chair-filling for dentists, no-heat dispatch for HVAC, deposit chasing for caterers, intake for immigration lawyers.</p>
+<p>Each industry also gets its own <strong>cast</strong> for the five core jobs (inbox, research, billing, follow-ups, the brief), with their own names, job titles and words.</p>
+<p>A dental practice's inbox bot is "Mirela · Front desk", who answers patients, books appointments and treats tooth pain as urgent; an HVAC company's is "Dex · Dispatch", who treats no heat or a gas smell as urgent.</p>
+<p>The bots hand work to each other by those names, the brief has the industry's own sections ("Today's chairs", "Today's service calls"), the chat suggestions use its words, and the app's copy follows. Change the industry and the team takes the new names, except any the owner renamed.</p>
+</div>
+<div class="detail">
+<h4 class="md-h"><span class="tok-com">##</span> Nothing goes out without your OK</h4>
+<p>Every tool has a risk class. <strong>Quiet</strong> tools (reading, flagging, labelling, drafting) just run. <strong>Message</strong> tools (sending an email) turn into a card the owner approves, unless they've told that bot it may send on its own. <strong>Money</strong> tools (invoices, credit notes) always wait, whatever the setting. Approving starts an 8-second undo, then the card goes out.</p>
+<ul class="bullets">
               <li>Every approval step is a <strong>guarded move</strong>: it only happens if the card is still where it was, so undo can't race the send and nothing goes out twice.</li>
               <li>Money is <strong>checked</strong> three times (when the bot drafts it, when the owner edits the card, before it runs). A credit note can't exceed its invoice, and approving money needs the authenticator step on every path, including "Approve all" and the CLI.</li>
               <li>Before anything outward, a guard checks the <strong>do-not-contact</strong> list, any holds (a client disputing a bill pauses their reminders) and a weekly cap on follow-ups. It also refuses recipients that could smuggle in a hidden Bcc.</li>
             </ul>
+</div>
+<div class="detail">
+<h4 class="md-h"><span class="tok-com">##</span> How the bots work</h4>
+<p>Every bot runs on <strong>DeepSeek</strong> with native tool calling: Flash for the everyday work and Pro for the big write-ups. Each one gets a system prompt built from its job, the business, the owner's settings, a shared team memory and who its teammates are, plus only the tools for what's connected (35 in all).</p>
+<p>A <strong>tick</strong> runs every 5 minutes from Supabase's pg_cron. It sends cards whose undo has passed, runs queued hand-offs, retries failed runs and starts every bot whose shift is due. It's built to survive a bad run or a slow model, and it clears anything a crashed tick left behind.</p>
+<p>Each workspace has a daily spending cap on model and search costs, and Dawn's brief arrives at the owner's chosen time by email, push and in the app.</p>
+</div>
+<div class="detail">
+<h4 class="md-h"><span class="tok-com">##</span> Connections</h4>
+<p>Gmail and Google Calendar, Outlook and Microsoft 365, QuickBooks, Xero, FreshBooks and Stripe for the books, Shopify for orders, HubSpot, Google Sheets or a CSV for leads. The OAuth apps are all set up and verified. Tokens and keys are encrypted with AES-GCM before they're stored, and refreshes are safe when two happen at once, even with providers that hand out a new refresh token every time.</p>
+</div>
+<div class="detail">
+<h4 class="md-h"><span class="tok-com">##</span> The business around it</h4>
+<p>Billing is live on <strong>Stripe</strong>: Solo, Studio and Team, monthly or yearly, with extra seats. Switching plans is prorated, cancelling happens at the end of the period, and the owner can take a cancellation back, all from inside the app.</p>
+<p>A purchase shows up even if a webhook is late, because the billing page reads the subscription straight from Stripe. Nightshift's own email goes through <strong>Resend</strong> from nightshiftai.ca: sign-in codes, the morning brief and alerts to me about payments, failed payments, plan changes and new sign-ups, all in the same design.</p>
+<p>An <strong>admin view</strong> shows every workspace, user, failed run, spend and revenue, read-only and behind the authenticator step.</p>
+<p>The <strong>CLI</strong> signs in with a device code (the approval page shows which device and network is asking), then lists the queue, approves cards by number, follows the bot room live and gives bots jobs from the terminal.</p>
+<p>It's covered by <strong>479 tests</strong>. Two agent audits went through the backend and the UI, and their findings were fixed with tests to match. The screenshots here come from a showcase mode built for them: on the local dev server, the real screens fill with a made-up practice generated by the app's own server code.</p>
+</div>
+</div>
 
-            <h4 class="md-h"><span class="tok-com">##</span> How the bots work</h4>
-            <p>Every bot runs on <strong>DeepSeek</strong> with native tool calling: Flash for the everyday work and Pro for the big write-ups. Each one gets a system prompt built from its job, the business, the owner's settings, a shared team memory and who its teammates are, plus only the tools for what's connected (35 in all). A <strong>tick</strong> runs every 5 minutes from Supabase's pg_cron. It sends cards whose undo has passed, runs queued hand-offs, retries failed runs and starts every bot whose shift is due. It's built to survive a bad run or a slow model, and it clears anything a crashed tick left behind. Each workspace has a daily spending cap on model and search costs, and Dawn's brief arrives at the owner's chosen time by email, push and in the app.</p>
-
-            <h4 class="md-h"><span class="tok-com">##</span> Connections</h4>
-            <p>Gmail and Google Calendar, Outlook and Microsoft 365, QuickBooks, Xero, FreshBooks and Stripe for the books, Shopify for orders, HubSpot, Google Sheets or a CSV for leads. The OAuth apps are all set up and verified. Tokens and keys are encrypted with AES-GCM before they're stored, and refreshes are safe when two happen at once, even with providers that hand out a new refresh token every time.</p>
-
-            <h4 class="md-h"><span class="tok-com">##</span> The business around it</h4>
-            <p>Billing is live on <strong>Stripe</strong>: Solo, Studio and Team, monthly or yearly, with extra seats. Switching plans is prorated, cancelling happens at the end of the period, and the owner can take a cancellation back, all from inside the app. A purchase shows up even if a webhook is late, because the billing page reads the subscription straight from Stripe. Nightshift's own email goes through <strong>Resend</strong> from nightshiftai.ca: sign-in codes, the morning brief and alerts to me about payments, failed payments, plan changes and new sign-ups, all in the same design. An <strong>admin view</strong> shows every workspace, user, failed run, spend and revenue, read-only and behind the authenticator step.</p>
-            <p>The <strong>CLI</strong> signs in with a device code (the approval page shows which device and network is asking), then lists the queue, approves cards by number, follows the bot room live and gives bots jobs from the terminal.</p>
-            <p>It's covered by <strong>479 tests</strong>. Two agent audits went through the backend and the UI, and their findings were fixed with tests to match. The screenshots here come from a showcase mode built for them: on the local dev server, the real screens fill with a made-up practice generated by the app's own server code.</p>
-            <ul class="metrics"><li><b>424</b><span>bots to hire</span></li><li><b>101</b><span>industry casts</span></li><li><b>35</b><span>tools</span></li><li><b>479</b><span>tests passing</span></li><li><b>56</b><span>API routes</span></li><li><b>8 s</b><span>undo on every send</span></li></ul>
-            <ul class="chips"><li>Next.js 16</li><li>React 19</li><li>TypeScript</li><li>Supabase</li><li>Postgres + RLS</li><li>pg_cron</li><li>DeepSeek API</li><li>Tool calling</li><li>Stripe Billing</li><li>Resend</li><li>Web Push</li><li>OAuth 2.0</li><li>Gmail API</li><li>Microsoft Graph</li><li>QuickBooks</li><li>Xero</li><li>FreshBooks</li><li>Shopify</li><li>HubSpot</li><li>Server-sent events</li><li>Vitest</li><li>Vercel</li><li>CLI</li></ul>
-            <div class="feature-actions">
-              <a class="btn btn-sm btn-primary" href="https://www.nightshiftai.ca" target="_blank" rel="noopener">open Nightshift <span aria-hidden="true">→</span></a>
-              <a class="btn btn-sm" href="https://github.com/yousefk07/nightshift" target="_blank" rel="noopener">view code</a>
-            </div>
-            <p class="feature-note">The practice, the patients and the people in these screenshots are made up.</p>
-          </div>
-          </div>
 
           <!-- Nightshift's emails: the same look in every inbox -->
           <div class="feature-sub" id="nightshift-emails">
@@ -1137,8 +1185,20 @@
         </article>
 
         <article class="pane reveal" id="yai" data-file="yai/README.md">
-          <div class="feature">
-          <div class="feature-visuals">
+          <div class="feature feature-wide">
+<div class="feature-head">
+<p class="feature-label">Personal project · Oct 2026</p>
+<h3>yAI</h3>
+<p>A ChatGPT-style app and coding agent built on models I wire together myself: four hosted models that answer right away, a coding model on a cloud GPU that only exists while someone is using it, and a small model on my laptop's GPU.</p>
+<ul class="chips"><li>JavaScript</li><li>Node.js</li><li>CLI agent</li><li>Multi-agent</li><li>Vercel</li><li>Modal</li><li>DeepSeek API</li><li>Z.ai GLM</li><li>Gemini API</li><li>Groq</li><li>Qwen3.8</li><li>Kimi K3</li><li>RunPod</li><li>vLLM</li><li>ComfyUI</li><li>Upstash Redis</li><li>MCP</li><li>VS Code extension</li><li>Headless Chrome</li><li>Pyodide</li><li>OpenAI-compatible API</li><li>PWA</li><li>Cloudflare Tunnel</li><li>LM Studio</li></ul>
+<div class="feature-actions">
+              <a class="btn btn-sm btn-primary" href="https://yousef-llmai.vercel.app" target="_blank" rel="noopener">open yAI <span aria-hidden="true">→</span></a>
+              <a class="btn btn-sm" href="https://github.com/yousefk07/yAI" target="_blank" rel="noopener">view code</a>
+              <a class="btn btn-sm" href="mailto:yousefkkamel@gmail.com?subject=yAI%20access%20code%20request&amp;body=Hi%20Yousef%2C%0A%0AI%27d%20like%20an%20access%20code%20to%20try%20yAI.%0A%0AName%3A%20">request access code</a>
+            </div>
+<p class="feature-note">yAI is invite-only. The hosted models answer right away; yAI 3 Coder, images and videos can take a minute or two to start after a quiet stretch while their GPU wakes up.</p>
+</div>
+<div class="feature-visuals">
             <figure class="feature-video">
               <video src="yai-showcase.mp4?v=3" poster="yai-showcase-poster.jpg?v=3" autoplay muted loop playsinline preload="metadata"
                      aria-label="A tour of the yAI website: a trip plan streaming in, a web search answer with numbered sources, a bar chart drawn inside an answer, a cover letter in the canvas, a live preview of a bouncing ball, a Project with its files, flashcards on the Study page, and a scheduled task being set up"></video>
@@ -1170,44 +1230,62 @@
               </a>
             </div>
           </div>
-          <div class="feature-body">
-            <p class="feature-label">Personal project · Oct 2026</p>
-            <h3>yAI</h3>
-            <p>A ChatGPT-style app and coding agent built on models I wire together myself: four hosted models that answer right away, a coding model on a cloud GPU that only exists while someone is using it, and a small model on my laptop's GPU.</p>
+</div>
+<div class="feature-details">
+<div class="detail">
+<h4 class="md-h"><span class="tok-com">##</span> Models</h4>
+<p>The site is on Vercel. The default, <strong>yAI Lite</strong> (GLM-4.7-Flash on Z.ai), is fast and free, with DeepSeek V4.1 Flash behind it if Z.ai is busy. <strong>yAI Ultra Flash</strong> (DeepSeek V4.1 Flash) costs a fraction of a cent per reply, and <strong>yAI Ultra</strong> (DeepSeek V4 Pro) handles the hardest questions.</p>
+<p>Both run on DeepSeek's own API, where the repeated start of a prompt is cached and billed at a thirtieth to a fiftieth of the normal price, and everything is half price outside DeepSeek's peak hours; Kimi K3 on Modal takes over for yAI Ultra if DeepSeek is unavailable.</p>
+<p><strong>yAI Q3.8 Max</strong> (Qwen3.8 Max, 2.4 trillion parameters) is a strong all-rounder on Modal. Anything with an image goes to free vision models instead: Gemini 3.5 Flash-Lite first, then Qwen 3.8 27B on Groq, then Gemini 3.8 Flash, each one handing over the moment its free quota runs out.</p>
+<p>Every reply's cost, at the price of whichever host answered, is added to a daily allowance per person in Upstash, so the bill can't run away, and admins can raise or lower each person's allowance.</p>
+<p>A small model, <strong>yAI Q3.5</strong>, runs on my laptop's 6 GB GPU at up to 200 tokens per second: each question travels through a Cloudflare tunnel to a token-protected bridge in front of LM Studio, and it appears in the model menu whenever my PC is on.</p>
+<p>It also makes images and videos on RunPod's serverless ComfyUI GPUs. <strong>Qwen-Image 2.1</strong> creates pictures from a description or edits a photo you upload, and <strong>MiniMax H3</strong> turns a prompt into a short video with sound. Everything goes through a safety filter and daily limits. Accounts, saved chats, images and videos are stored in Upstash Redis, so everything works even when my PC is off.</p>
+</div>
+<div class="detail">
+<h4 class="md-h"><span class="tok-com">##</span> The web app</h4>
+<p>The site has its own design with matching light and dark modes: warm neutrals, Geist type and one purple accent, and a sidebar that folds into a rail. On a phone it becomes an app that opens on the logo, with Chats, Projects and You tabs, bottom sheets for the model and the tools, and swipe-back navigation.</p>
+<p>A <strong>Search</strong> button looks the question up on the web, reads the top pages, and answers with numbered citations that link to each source. <strong>Projects</strong> keep files, PDFs and instructions together, so every chat started in one already has them. HTML, SVG and JavaScript in an answer open in a <strong>live preview</strong> that runs in a sandboxed frame.</p>
+<p>When a picture explains it better, answers include <strong>diagrams</strong> (flows, sequences, timelines) and <strong>charts</strong> drawn from the numbers, each with a table view and a download button. A <strong>usage page</strong> shows each person their messages, images, videos, searches and spend on the hosted models against the daily limits.</p>
+<p><strong>Deep research</strong> plans several searches, reads up to about fifteen sources over two rounds and has yAI Ultra write a cited report.</p>
+<p><strong>Data analysis</strong> loads a CSV, Excel or JSON file into Python (Pyodide) right in the browser, so the file never leaves the device; the model writes pandas code, it runs there, and the charts appear under the answer. <strong>Memory</strong> keeps lasting facts you mention and lets you edit them.</p>
+<p><strong>Voice mode</strong> takes dictation, reads any answer aloud, and holds a hands-free conversation. The <strong>canvas</strong> opens long writing and code in an editor beside the chat, with versions, "select a part and ask yAI to change it", and live HTML, JavaScript and Python runs. <strong>Ctrl K</strong> searches every saved chat and jumps to the exact message.</p>
+<p>Answers can also call <strong>connected services</strong> for live, exact data: the weather, maps and directions, stock and crypto prices, sports scores, Wolfram Alpha, arXiv and Semantic Scholar papers, YouTube transcripts, your GitHub repositories and issues, UWaterloo LEARN due dates and course info, and webhooks to Discord, Slack or n8n.</p>
+<p>Live results show as cards, and <strong>watchers</strong> send a notification when a price drops or a page changes.</p>
+<p>For school there's a <strong>study mode</strong> that tutors with hints and questions instead of answers, and a Study page that turns notes, a PDF or a chat into flashcards with spaced repetition and practice quizzes, with short answers graded by the model.</p>
+<p>A <strong>calendar and email</strong> tool reads a connected Google account and suggests Gmail drafts and calendar events as cards that are only saved when you press the button. Made images get an Edit button, one-tap edit ideas and a before/after slider, and the whole site installs as an <strong>app</strong> on a phone or laptop.</p>
+<p><strong>Scheduled tasks</strong> run a prompt on their own every day, on weekdays, weekly or once (a morning news briefing, say), save the answer as a chat and send a notification to the phone.</p>
+<p>Around it I built the parts a real service needs: an OpenAI-compatible <strong>public API</strong> with personal keys, counted against each person's limits; an admin <strong>People</strong> page with everyone's usage, per-person limits, account pausing and automatic flags for unusual use (bursts of requests, the same message over and over); and a <strong>What's new</strong> page where every release is numbered by its build.</p>
+</div>
+<div class="detail">
+<h4 class="md-h"><span class="tok-com">##</span> yAI Code</h4>
+<p><strong>yAI Code</strong> brings the same models to the terminal: a coding agent like Claude Code that signs in with your yAI account and works inside your project folder. It reads and searches the files, edits them in place, and runs shell commands to build, test and lint the code.</p>
+<p>By default it asks before every file change and command, so nothing happens until you approve it. On DeepSeek it calls its tools natively, and it never reads the same lines of a file twice when they're still in front of it.</p>
+<p>It also gets a model of its own: <strong>yAI 3 Coder</strong> (Qwen3 Coder 30B), a coding model with a 64K-token context and the one model still on a dedicated GPU. It runs on a 48 GB L40S on Modal with vLLM, keeps its weights on a Modal volume so a cold start loads them instead of downloading them again, and shuts down to zero when idle.</p>
+<p>It's a mixture-of-experts model that uses only 3 billion of its 30 billion parameters for each token, so it's quick for its size.</p>
+<p>I benchmarked it inside yAI Code on six small Node.js tasks: fixing bugs, writing an LRU cache and an async retry helper from empty stubs, rewriting a CSV parser, and adding features across two files. Every task starts with failing tests, and the score is how many pass afterwards. yAI 3 Coder passed all 44 without touching a test file, and the simpler tasks took about 20 seconds each.</p>
+<ul class="metrics"><li><b>44/44</b><span>tests passed</span></li><li><b>6/6</b><span>tasks solved</span></li><li><b>0</b><span>test files changed</span></li></ul>
+<p>It has three permission modes: <strong>ask</strong> prompts before any edit or command, <strong>auto-edit</strong> applies file changes automatically but still asks before running commands, and <strong>plan</strong> is read-only, so it explores the codebase and proposes a step-by-step plan without touching anything.</p>
+<p>You can @-mention specific files to point it at the right place, and each project folder keeps its own saved conversations, so picking up a project later resumes right where you left off.</p>
+<p>It also handles the rest of the coding loop. <strong>/fix</strong> runs the tests and keeps fixing the code until they pass, and <strong>/fix watch</strong> reruns them on every save. <strong>/review</strong> has a second model review the uncommitted changes, and <strong>/commit</strong> writes the message and commits.</p>
+<p>It can see, too: <strong>/look</strong> screenshots the page on desktop and phone for a design review by a vision model, an @-mentioned mockup image becomes something the coder can build from, and <strong>/showcase</strong> records a demo video of the page.</p>
+<p>In <strong>/duo</strong> mode two models work together, one planning and reviewing while the other writes the code; <strong>/tutor</strong> gives hints instead of finished solutions, <strong>/share</strong> publishes a session at an unlisted link, and <strong>/undo</strong> reverts its last edit.</p>
+<p>It runs as a full-window app so you always know what it's doing, what it needs and what you can press: a header on top, the conversation in the middle with the plan in a panel beside it, and the input box and keys at the bottom.</p>
+<p>A status pill says Ready, Working, Finished or Needs attention, approvals say what a command does and how risky it is and take a single key, and a finished task ends with a summary of tests, files and cost.</p>
+<p>It searches the web when it needs documentation, runs dev servers as <strong>background tasks</strong>, connects to <strong>MCP servers</strong>, and comes as a <strong>VS Code extension</strong> that opens every proposed edit as a diff.</p>
+<p><strong>yai remote</strong> sends a task from my phone to my PC, and <strong>/clone</strong> rebuilds a page from a screenshot or a URL, then compares its result with the original and fixes the differences.</p>
+</div>
+<div class="detail">
+<h4 class="md-h"><span class="tok-com">##</span> /team and /crew</h4>
+<p><strong>/team</strong> runs a whole team of agents. A lead model splits the task, a <strong>researcher</strong> looks up what a great version needs, an <strong>architect</strong> writes a contract of every shared name and a skeleton of every file, and up to eight <strong>builders</strong> work at the same time, each owning a feature.</p>
+<p>After them come a <strong>merger</strong>, yAI's own browser checks (it opens the page, gets past its menus, measures the frame rate, checks phone sizes and plays games for 30 seconds), a single <strong>QA</strong> agent, a <strong>fixer</strong> working from one merged to-do list, and a <strong>spec checker</strong> that scores the result against the request.</p>
+<p>A <strong>judge</strong> plays it, and the next round improves on what it saw, with a pause between rounds to try it yourself and say what to change. A <strong>watcher</strong> reads every agent's steps every 20 seconds, keeps their to-do lists accurate and redirects one that's going round in circles.</p>
+<p>A live board shows each agent's step, time and cost, and every run ends with a report page: a replay of the board, the score, screenshots, and a table of where the time and tokens went.</p>
+<p><strong>/crew</strong> came out of what /team taught me: on a game, one agent that holds the whole picture beat a team of builders working apart.</p>
+<p>So in /crew a single <strong>main builder</strong> builds the whole project itself, checking the page as it goes, and commissions <strong>helpers</strong> for the separate jobs (level data, sprites, sounds, tests, research) on yAI Lite or Ultra Flash; they work at the same time and report back to it. The same checks, fixes and rounds run after it.</p>
+<p>In the video, /team's fourteen agents built a Windows 95 style desktop with six apps from one prompt.</p>
+</div>
+</div>
 
-            <h4 class="md-h"><span class="tok-com">##</span> Models</h4>
-            <p>The site is on Vercel. The default, <strong>yAI Lite</strong> (GLM-4.7-Flash on Z.ai), is fast and free, with DeepSeek V4.1 Flash behind it if Z.ai is busy. <strong>yAI Ultra Flash</strong> (DeepSeek V4.1 Flash) costs a fraction of a cent per reply, and <strong>yAI Ultra</strong> (DeepSeek V4 Pro) handles the hardest questions. Both run on DeepSeek's own API, where the repeated start of a prompt is cached and billed at a thirtieth to a fiftieth of the normal price, and everything is half price outside DeepSeek's peak hours; Kimi K3 on Modal takes over for yAI Ultra if DeepSeek is unavailable. <strong>yAI Q3.8 Max</strong> (Qwen3.8 Max, 2.4 trillion parameters) is a strong all-rounder on Modal. Anything with an image goes to free vision models instead: Gemini 3.5 Flash-Lite first, then Qwen 3.8 27B on Groq, then Gemini 3.8 Flash, each one handing over the moment its free quota runs out. Every reply's cost, at the price of whichever host answered, is added to a daily allowance per person in Upstash, so the bill can't run away, and admins can raise or lower each person's allowance.</p>
-            <p>A small model, <strong>yAI Q3.5</strong>, runs on my laptop's 6 GB GPU at up to 200 tokens per second: each question travels through a Cloudflare tunnel to a token-protected bridge in front of LM Studio, and it appears in the model menu whenever my PC is on.</p>
-            <p>It also makes images and videos on RunPod's serverless ComfyUI GPUs. <strong>Qwen-Image 2.1</strong> creates pictures from a description or edits a photo you upload, and <strong>MiniMax H3</strong> turns a prompt into a short video with sound. Everything goes through a safety filter and daily limits. Accounts, saved chats, images and videos are stored in Upstash Redis, so everything works even when my PC is off.</p>
-
-            <h4 class="md-h"><span class="tok-com">##</span> The web app</h4>
-            <p>The site has its own design with matching light and dark modes: warm neutrals, Geist type and one purple accent, and a sidebar that folds into a rail. On a phone it becomes an app that opens on the logo, with Chats, Projects and You tabs, bottom sheets for the model and the tools, and swipe-back navigation. A <strong>Search</strong> button looks the question up on the web, reads the top pages, and answers with numbered citations that link to each source. <strong>Projects</strong> keep files, PDFs and instructions together, so every chat started in one already has them. HTML, SVG and JavaScript in an answer open in a <strong>live preview</strong> that runs in a sandboxed frame. When a picture explains it better, answers include <strong>diagrams</strong> (flows, sequences, timelines) and <strong>charts</strong> drawn from the numbers, each with a table view and a download button. A <strong>usage page</strong> shows each person their messages, images, videos, searches and spend on the hosted models against the daily limits.</p>
-            <p><strong>Deep research</strong> plans several searches, reads up to about fifteen sources over two rounds and has yAI Ultra write a cited report. <strong>Data analysis</strong> loads a CSV, Excel or JSON file into Python (Pyodide) right in the browser, so the file never leaves the device; the model writes pandas code, it runs there, and the charts appear under the answer. <strong>Memory</strong> keeps lasting facts you mention and lets you edit them. <strong>Voice mode</strong> takes dictation, reads any answer aloud, and holds a hands-free conversation. The <strong>canvas</strong> opens long writing and code in an editor beside the chat, with versions, "select a part and ask yAI to change it", and live HTML, JavaScript and Python runs. <strong>Ctrl K</strong> searches every saved chat and jumps to the exact message.</p>
-            <p>Answers can also call <strong>connected services</strong> for live, exact data: the weather, maps and directions, stock and crypto prices, sports scores, Wolfram Alpha, arXiv and Semantic Scholar papers, YouTube transcripts, your GitHub repositories and issues, UWaterloo LEARN due dates and course info, and webhooks to Discord, Slack or n8n. Live results show as cards, and <strong>watchers</strong> send a notification when a price drops or a page changes.</p>
-            <p>For school there's a <strong>study mode</strong> that tutors with hints and questions instead of answers, and a Study page that turns notes, a PDF or a chat into flashcards with spaced repetition and practice quizzes, with short answers graded by the model. A <strong>calendar and email</strong> tool reads a connected Google account and suggests Gmail drafts and calendar events as cards that are only saved when you press the button. Made images get an Edit button, one-tap edit ideas and a before/after slider, and the whole site installs as an <strong>app</strong> on a phone or laptop. <strong>Scheduled tasks</strong> run a prompt on their own every day, on weekdays, weekly or once (a morning news briefing, say), save the answer as a chat and send a notification to the phone.</p>
-            <p>Around it I built the parts a real service needs: an OpenAI-compatible <strong>public API</strong> with personal keys, counted against each person's limits; an admin <strong>People</strong> page with everyone's usage, per-person limits, account pausing and automatic flags for unusual use (bursts of requests, the same message over and over); and a <strong>What's new</strong> page where every release is numbered by its build.</p>
-
-            <h4 class="md-h"><span class="tok-com">##</span> yAI Code</h4>
-            <p><strong>yAI Code</strong> brings the same models to the terminal: a coding agent like Claude Code that signs in with your yAI account and works inside your project folder. It reads and searches the files, edits them in place, and runs shell commands to build, test and lint the code. By default it asks before every file change and command, so nothing happens until you approve it. On DeepSeek it calls its tools natively, and it never reads the same lines of a file twice when they're still in front of it.</p>
-            <p>It also gets a model of its own: <strong>yAI 3 Coder</strong> (Qwen3 Coder 30B), a coding model with a 64K-token context and the one model still on a dedicated GPU. It runs on a 48 GB L40S on Modal with vLLM, keeps its weights on a Modal volume so a cold start loads them instead of downloading them again, and shuts down to zero when idle. It's a mixture-of-experts model that uses only 3 billion of its 30 billion parameters for each token, so it's quick for its size.</p>
-            <p>I benchmarked it inside yAI Code on six small Node.js tasks: fixing bugs, writing an LRU cache and an async retry helper from empty stubs, rewriting a CSV parser, and adding features across two files. Every task starts with failing tests, and the score is how many pass afterwards. yAI 3 Coder passed all 44 without touching a test file, and the simpler tasks took about 20 seconds each.</p>
-            <ul class="metrics"><li><b>44/44</b><span>tests passed</span></li><li><b>6/6</b><span>tasks solved</span></li><li><b>0</b><span>test files changed</span></li></ul>
-            <p>It has three permission modes: <strong>ask</strong> prompts before any edit or command, <strong>auto-edit</strong> applies file changes automatically but still asks before running commands, and <strong>plan</strong> is read-only, so it explores the codebase and proposes a step-by-step plan without touching anything. You can @-mention specific files to point it at the right place, and each project folder keeps its own saved conversations, so picking up a project later resumes right where you left off.</p>
-            <p>It also handles the rest of the coding loop. <strong>/fix</strong> runs the tests and keeps fixing the code until they pass, and <strong>/fix watch</strong> reruns them on every save. <strong>/review</strong> has a second model review the uncommitted changes, and <strong>/commit</strong> writes the message and commits. It can see, too: <strong>/look</strong> screenshots the page on desktop and phone for a design review by a vision model, an @-mentioned mockup image becomes something the coder can build from, and <strong>/showcase</strong> records a demo video of the page. In <strong>/duo</strong> mode two models work together, one planning and reviewing while the other writes the code; <strong>/tutor</strong> gives hints instead of finished solutions, <strong>/share</strong> publishes a session at an unlisted link, and <strong>/undo</strong> reverts its last edit.</p>
-            <p>It runs as a full-window app so you always know what it's doing, what it needs and what you can press: a header on top, the conversation in the middle with the plan in a panel beside it, and the input box and keys at the bottom. A status pill says Ready, Working, Finished or Needs attention, approvals say what a command does and how risky it is and take a single key, and a finished task ends with a summary of tests, files and cost. It searches the web when it needs documentation, runs dev servers as <strong>background tasks</strong>, connects to <strong>MCP servers</strong>, and comes as a <strong>VS Code extension</strong> that opens every proposed edit as a diff. <strong>yai remote</strong> sends a task from my phone to my PC, and <strong>/clone</strong> rebuilds a page from a screenshot or a URL, then compares its result with the original and fixes the differences.</p>
-
-            <h4 class="md-h"><span class="tok-com">##</span> /team and /crew</h4>
-            <p><strong>/team</strong> runs a whole team of agents. A lead model splits the task, a <strong>researcher</strong> looks up what a great version needs, an <strong>architect</strong> writes a contract of every shared name and a skeleton of every file, and up to eight <strong>builders</strong> work at the same time, each owning a feature. After them come a <strong>merger</strong>, yAI's own browser checks (it opens the page, gets past its menus, measures the frame rate, checks phone sizes and plays games for 30 seconds), a single <strong>QA</strong> agent, a <strong>fixer</strong> working from one merged to-do list, and a <strong>spec checker</strong> that scores the result against the request. A <strong>judge</strong> plays it, and the next round improves on what it saw, with a pause between rounds to try it yourself and say what to change. A <strong>watcher</strong> reads every agent's steps every 20 seconds, keeps their to-do lists accurate and redirects one that's going round in circles. A live board shows each agent's step, time and cost, and every run ends with a report page: a replay of the board, the score, screenshots, and a table of where the time and tokens went.</p>
-            <p><strong>/crew</strong> came out of what /team taught me: on a game, one agent that holds the whole picture beat a team of builders working apart. So in /crew a single <strong>main builder</strong> builds the whole project itself, checking the page as it goes, and commissions <strong>helpers</strong> for the separate jobs (level data, sprites, sounds, tests, research) on yAI Lite or Ultra Flash; they work at the same time and report back to it. The same checks, fixes and rounds run after it. In the video, /team's fourteen agents built a Windows 95 style desktop with six apps from one prompt.</p>
-            <ul class="chips"><li>JavaScript</li><li>Node.js</li><li>CLI agent</li><li>Multi-agent</li><li>Vercel</li><li>Modal</li><li>DeepSeek API</li><li>Z.ai GLM</li><li>Gemini API</li><li>Groq</li><li>Qwen3.8</li><li>Kimi K3</li><li>RunPod</li><li>vLLM</li><li>ComfyUI</li><li>Upstash Redis</li><li>MCP</li><li>VS Code extension</li><li>Headless Chrome</li><li>Pyodide</li><li>OpenAI-compatible API</li><li>PWA</li><li>Cloudflare Tunnel</li><li>LM Studio</li></ul>
-            <div class="feature-actions">
-              <a class="btn btn-sm btn-primary" href="https://yousef-llmai.vercel.app" target="_blank" rel="noopener">open yAI <span aria-hidden="true">→</span></a>
-              <a class="btn btn-sm" href="https://github.com/yousefk07/yAI" target="_blank" rel="noopener">view code</a>
-              <a class="btn btn-sm" href="mailto:yousefkkamel@gmail.com?subject=yAI%20access%20code%20request&amp;body=Hi%20Yousef%2C%0A%0AI%27d%20like%20an%20access%20code%20to%20try%20yAI.%0A%0AName%3A%20">request access code</a>
-            </div>
-            <p class="feature-note">yAI is invite-only. The hosted models answer right away; yAI 3 Coder, images and videos can take a minute or two to start after a quiet stretch while their GPU wakes up.</p>
-          </div>
-          </div>
 
           <!-- Blockcraft: a game yAI's /crew built from one prompt, playable here -->
           <div class="feature-sub crew-demo" id="blockcraft">
@@ -1251,8 +1329,18 @@
           </div>
         </article>
 
-        <article class="feature feature-flip pane reveal" id="picked" data-file="picked/README.md">
-          <div class="feature-visuals">
+        <article class="pane reveal" id="picked" data-file="picked/README.md">
+<div class="feature">
+<div class="feature-head">
+<p class="feature-label">Personal project · Oct 2026</p>
+<h3>Picked</h3>
+<p>More people now ask ChatGPT or Gemini "who's the best dentist near me" instead of searching. Picked shows a local business whether the AI assistants recommend it, why or why not, and what to fix.</p>
+<ul class="chips"><li>Next.js</li><li>TypeScript</li><li>Claude API</li><li>OpenAI Responses API</li><li>Gemini grounding</li><li>Google Places</li><li>Streaming NDJSON</li><li>Stripe</li><li>Resend</li></ul>
+<div class="feature-actions">
+              <a class="btn btn-sm btn-primary" href="https://picked-psi.vercel.app" target="_blank" rel="noopener">open Picked <span aria-hidden="true">→</span></a>
+            </div>
+</div>
+<div class="feature-visuals">
             <figure class="feature-visual">
               <a href="picked-results.png?v=1" target="_blank" rel="noopener"><img src="picked-results.png?v=1" alt="Picked's results for a fictional dental clinic: how often ChatGPT and Gemini picked it, the competitors they recommended instead, three reasons and three fixes" loading="lazy"></a>
             </figure>
@@ -1267,12 +1355,11 @@
               </a>
             </div>
           </div>
-          <div class="feature-body">
-            <p class="feature-label">Personal project · Oct 2026</p>
-            <h3>Picked</h3>
-            <p>More people now ask ChatGPT or Gemini "who's the best dentist near me" instead of searching. Picked shows a local business whether the AI assistants recommend it, why or why not, and what to fix.</p>
-            <h4 class="md-h"><span class="tok-com">##</span> How a scan works</h4>
-            <ol class="steps crew-steps">
+</div>
+<div class="feature-details">
+<div class="detail">
+<h4 class="md-h"><span class="tok-com">##</span> How a scan works</h4>
+<ol class="steps crew-steps">
               <li><span><b>Look it up.</b> Google Places finds the business (or Claude with web search when there's no Places key): address, hours, reviews, website.</span></li>
               <li><span><b>Ask like a customer.</b> Claude Haiku writes ten questions a local customer would really ask.</span></li>
               <li><span><b>Ask every engine.</b> Each question goes to ChatGPT and Gemini with live web search, the way customers see them.</span></li>
@@ -1280,16 +1367,23 @@
               <li><span><b>Score in code.</b> The score, the competitors and their review counts are tallied by code, not by a model.</span></li>
               <li><span><b>Explain.</b> Claude Sonnet writes the summary, three reasons and three fixes from those facts only.</span></li>
             </ol>
-            <p>Progress streams to the browser line by line as each answer comes in. A Fixes page turns the advice into a checklist, and reports, email review requests and Stripe checkout are wired in.</p>
-            <ul class="chips"><li>Next.js</li><li>TypeScript</li><li>Claude API</li><li>OpenAI Responses API</li><li>Gemini grounding</li><li>Google Places</li><li>Streaming NDJSON</li><li>Stripe</li><li>Resend</li></ul>
-            <div class="feature-actions">
-              <a class="btn btn-sm btn-primary" href="https://picked-psi.vercel.app" target="_blank" rel="noopener">open Picked <span aria-hidden="true">→</span></a>
-            </div>
-          </div>
-        </article>
+<p>Progress streams to the browser line by line as each answer comes in. A Fixes page turns the advice into a checklist, and reports, email review requests and Stripe checkout are wired in.</p>
+</div>
+</div>
+</article>
 
-        <article class="feature pane reveal" id="unitpilot" data-file="unitpilot/README.md">
-          <div class="feature-visuals">
+        <article class="pane reveal" id="unitpilot" data-file="unitpilot/README.md">
+<div class="feature">
+<div class="feature-head">
+<p class="feature-label">Personal project · Oct 2026</p>
+<h3>UnitPilot</h3>
+<p>Connect a GitHub repository and get back a pull request full of real unit tests, with a report: coverage before and after, and the bugs the tests turned up.</p>
+<ul class="chips"><li>Next.js</li><li>TypeScript</li><li>Claude Code</li><li>Vercel Sandbox</li><li>GitHub OAuth</li><li>GitHub API</li><li>Supabase Auth</li></ul>
+<div class="feature-actions">
+              <a class="btn btn-sm btn-primary" href="https://unitpilot.vercel.app" target="_blank" rel="noopener">open UnitPilot <span aria-hidden="true">→</span></a>
+            </div>
+</div>
+<div class="feature-visuals">
             <figure class="feature-visual">
               <a href="unitpilot-run.png?v=1" target="_blank" rel="noopener"><img src="unitpilot-run.png?v=1" alt="UnitPilot showing a finished run on a fictional repository: tests written, coverage before and after, and possible bugs found" loading="lazy"></a>
             </figure>
@@ -1300,67 +1394,78 @@
               </a>
             </div>
           </div>
-          <div class="feature-body">
-            <p class="feature-label">Personal project · Oct 2026</p>
-            <h3>UnitPilot</h3>
-            <p>Connect a GitHub repository and get back a pull request full of real unit tests, with a report: coverage before and after, and the bugs the tests turned up.</p>
-            <h4 class="md-h"><span class="tok-com">##</span> How it works</h4>
-            <p>You sign in with email and password, connect GitHub, pick a repository and a testing preset (full, bug hunt, critical paths, safety net, security or quick). The server starts a <strong>Vercel Sandbox</strong>, an isolated microVM, clones the repo there and runs <strong>Claude Code headless</strong> with a prompt that writes tests, runs them and keeps going until they pass. When it finishes, the tests are committed to a new branch and a pull request opens with the agent's report as its description.</p>
-            <p>Before every run it shows a price estimate, so nobody is surprised by the bill. People can bring their own Anthropic key (kept only in an encrypted cookie), and a run keeps going and shows its live output even if the page is reloaded.</p>
-            <ul class="chips"><li>Next.js</li><li>TypeScript</li><li>Claude Code</li><li>Vercel Sandbox</li><li>GitHub OAuth</li><li>GitHub API</li><li>Supabase Auth</li></ul>
-            <div class="feature-actions">
-              <a class="btn btn-sm btn-primary" href="https://unitpilot.vercel.app" target="_blank" rel="noopener">open UnitPilot <span aria-hidden="true">→</span></a>
-            </div>
-          </div>
-        </article>
+</div>
+<div class="feature-details">
+<div class="detail">
+<h4 class="md-h"><span class="tok-com">##</span> How it works</h4>
+<p>You sign in with email and password, connect GitHub, pick a repository and a testing preset (full, bug hunt, critical paths, safety net, security or quick).</p>
+<p>The server starts a <strong>Vercel Sandbox</strong>, an isolated microVM, clones the repo there and runs <strong>Claude Code headless</strong> with a prompt that writes tests, runs them and keeps going until they pass. When it finishes, the tests are committed to a new branch and a pull request opens with the agent's report as its description.</p>
+<p>Before every run it shows a price estimate, so nobody is surprised by the bill. People can bring their own Anthropic key (kept only in an encrypted cookie), and a run keeps going and shows its live output even if the page is reloaded.</p>
+</div>
+</div>
+</article>
 
-        <article class="feature feature-flip pane reveal" id="deepseek-worker" data-file="deepseek-worker/README.md">
-          <div class="feature-visuals">
+        <article class="pane reveal" id="deepseek-worker" data-file="deepseek-worker/README.md">
+<div class="feature">
+<div class="feature-head">
+<p class="feature-label">Personal tool · Oct 2026</p>
+<h3>DeepSeek Worker</h3>
+<p>A local MCP server that lets Claude Code hand coding work to DeepSeek. Claude plans the change and checks the result; DeepSeek reads and edits the files and sends back only a summary and the list of changed files, so the expensive model spends far fewer tokens.</p>
+<ul class="chips"><li>Node.js</li><li>MCP</li><li>DeepSeek API</li><li>Claude Code</li><li>Tool calling</li><li>C#</li><li>WinForms</li></ul>
+</div>
+<div class="feature-visuals">
             <figure class="feature-visual">
               <a href="deepseek-worker-app.png?v=1" target="_blank" rel="noopener"><img src="deepseek-worker-app.png?v=1" alt="The DeepSeek Worker desktop app: every delegated run, tokens, spend and the estimated savings against Claude" loading="lazy"></a>
             </figure>
           </div>
-          <div class="feature-body">
-            <p class="feature-label">Personal tool · Oct 2026</p>
-            <h3>DeepSeek Worker</h3>
-            <p>A local MCP server that lets Claude Code hand coding work to DeepSeek. Claude plans the change and checks the result; DeepSeek reads and edits the files and sends back only a summary and the list of changed files, so the expensive model spends far fewer tokens.</p>
-            <h4 class="md-h"><span class="tok-com">##</span> What Claude gets</h4>
-            <ul class="bullets">
+</div>
+<div class="feature-details">
+<div class="detail">
+<h4 class="md-h"><span class="tok-com">##</span> What Claude gets</h4>
+<ul class="bullets">
               <li><strong>deepseek_task</strong>: DeepSeek works through a brief with file tools (read, list, search, write, edit, and commands only when allowed), confined to the project folder.</li>
               <li><strong>deepseek_ask</strong>: a one-shot question with files attached, no file access.</li>
               <li><strong>deepseek_usage</strong>: calls, tokens and spend from a local usage log.</li>
             </ul>
-            <p>Safety comes first: every path must stay inside the project, and <code>.git</code>, <code>.env</code> files, keys and credentials can never be read or written, so they're never sent out. A Claude Code skill, <code>/deepseek-delegate</code>, holds the plan-then-delegate routine.</p>
-            <p>It comes with a small Windows <strong>desktop app</strong> written in C# and compiled with the compiler built into Windows: enter the key and prices, test the connection, see the balance, every run, the spend and the estimated savings, and estimate a run before starting it.</p>
-            <ul class="chips"><li>Node.js</li><li>MCP</li><li>DeepSeek API</li><li>Claude Code</li><li>Tool calling</li><li>C#</li><li>WinForms</li></ul>
-          </div>
-        </article>
+<p>Safety comes first: every path must stay inside the project, and <code>.git</code>, <code>.env</code> files, keys and credentials can never be read or written, so they're never sent out. A Claude Code skill, <code>/deepseek-delegate</code>, holds the plan-then-delegate routine.</p>
+<p>It comes with a small Windows <strong>desktop app</strong> written in C# and compiled with the compiler built into Windows: enter the key and prices, test the connection, see the balance, every run, the spend and the estimated savings, and estimate a run before starting it.</p>
+</div>
+</div>
+</article>
 
 
-        <article class="feature feature-flip pane reveal" id="nimbus" data-file="nimbus/README.md">
-          <figure class="feature-visual">
+        <article class="pane reveal" id="nimbus" data-file="nimbus/README.md">
+<div class="feature">
+<div class="feature-head">
+<p class="feature-label">Normative · 2026</p>
+<h3>NIMBUS</h3>
+<p>A profitability modeling tool. You enter a project's staffing, and billing, costs, margin and profit update as you type. Rates come from backend rate cards.</p>
+<ul class="chips"><li>React</li><li>TypeScript</li><li>tRPC</li><li>Prisma</li><li>PostgreSQL</li></ul>
+</div>
+<div class="feature-visuals">
+<figure class="feature-visual">
             <img src="Screenshot 2026-04-27 234755.png" alt="NIMBUS editor showing staffing rows and a live project summary with billing, COGS and margin" loading="lazy">
           </figure>
-          <div class="feature-body">
-            <p class="feature-label">Normative · 2026</p>
-            <h3>NIMBUS</h3>
-            <p>A profitability modeling tool. You enter a project's staffing, and billing, costs, margin and profit update as you type. Rates come from backend rate cards.</p>
-            <ul class="chips"><li>React</li><li>TypeScript</li><li>tRPC</li><li>Prisma</li><li>PostgreSQL</li></ul>
-          </div>
-        </article>
+</div>
+</div>
+</article>
 
-        <article class="feature pane reveal" id="motion" data-file="motion-sensor/firmware.ino">
-          <figure class="feature-visual">
-            <img src="20251123_181053895_iOS.jpg" alt="Wearable ESP32 motion detection device in a 3D-printed enclosure with battery pack on an elastic strap" loading="lazy">
+        <article class="pane reveal" id="motion" data-file="motion-sensor/firmware.ino">
+<div class="feature">
+<div class="feature-head">
+<p class="feature-label">Project · Sep 2025 — Jan 2026</p>
+<h3>Patient Motion Detection System</h3>
+<p>A wearable ESP32 device that classifies patient movement from accelerometer and gyroscope data, to help flag fall risk and movement patterns associated with delirium.</p>
+<ul class="chips"><li>C++</li><li>ESP32</li><li>Python</li><li>Bluetooth</li><li>Signal processing</li></ul>
+<div class="feature-actions"><a class="btn btn-sm" href="ESP32BLE.ino.ino" download>download firmware <span aria-hidden="true">→</span></a></div>
+</div>
+<div class="feature-visuals">
+<figure class="feature-visual">
+            <img class="photo" src="20251123_181053895_iOS.jpg" alt="Wearable ESP32 motion detection device in a 3D-printed enclosure with battery pack on an elastic strap" loading="lazy">
           </figure>
-          <div class="feature-body">
-            <p class="feature-label">Project · Sep 2025 — Jan 2026</p>
-            <h3>Patient Motion Detection System</h3>
-            <p>A wearable ESP32 device that classifies patient movement from accelerometer and gyroscope data, to help flag fall risk and movement patterns associated with delirium.</p>
-            <ul class="chips"><li>C++</li><li>ESP32</li><li>Python</li><li>Bluetooth</li><li>Signal processing</li></ul>
-            <a class="link-arrow" href="ESP32BLE.ino.ino" download>download firmware <span aria-hidden="true">→</span></a>
-          </div>
-        </article>
+</div>
+</div>
+</article>
       </section>
 
       <!-- skills.yml -->
