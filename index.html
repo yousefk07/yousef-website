@@ -64,6 +64,10 @@
         <li class="tree-sub"><a href="#shield"><span class="ft ft-dir">▸</span>shield/</a></li>
         <li><a href="#experience" data-sec="experience"><span class="ft ft-json">{}</span>experience.json</a></li>
         <li><a href="#work" data-sec="work"><span class="ft ft-dir">▾</span>projects/</a></li>
+        <li class="tree-sub"><a href="#silent-speech"><span class="ft ft-dir">▸</span>silent-speech/</a></li>
+        <li class="tree-sub"><a href="#stress-detector"><span class="ft ft-dir">▸</span>stress-detector/</a></li>
+        <li class="tree-sub"><a href="#gpt-from-scratch"><span class="ft ft-dir">▸</span>gpt-from-scratch/</a></li>
+        <li class="tree-sub"><a href="#pequalnp-proofs"><span class="ft ft-dir">▸</span>pequalnp-proofs/</a></li>
         <li class="tree-sub"><a href="#nightshift"><span class="ft ft-dir">▸</span>nightshift/</a></li>
         <li class="tree-sub"><a href="#yai"><span class="ft ft-dir">▸</span>yai/</a></li>
         <li class="tree-sub tree-sub2"><a href="#blockcraft"><span class="ft ft-dir">▸</span>blockcraft/</a></li>
@@ -85,13 +89,14 @@
     <main id="main" class="editor">
       <!-- readme.md: a terminal that types itself, then the headline -->
       <section class="hero" id="readme" data-sec="readme">
-        <div class="term reveal" role="img" aria-label="A terminal: whoami says Yousef Kamel, Electrical Engineering at the University of Waterloo; cat now.md says co-op at Renellence building one database and the Pulse, Edge and Compass apps on it; ls projects lists nightshift, yai, picked, unitpilot and deepseek-worker">
+        <div class="term reveal" role="img" aria-label="A terminal: whoami says Yousef Kamel, Electrical Engineering at the University of Waterloo; cat now.md says co-op at Renellence building one database and the Pulse, Edge and Compass apps on it; ls projects lists silent-speech, stress-detector, gpt-from-scratch, nightshift, yai, picked, unitpilot and deepseek-worker">
           <div class="term-bar"><span class="lights" aria-hidden="true"><i></i><i></i><i></i></span><span>zsh — yousef@waterloo</span></div>
           <pre class="term-body" aria-hidden="true"><span class="line"><span class="prompt">~</span> <span class="cmd">whoami</span></span>
 <span class="line out">yousef kamel · electrical engineering @ uwaterloo</span>
 <span class="line"><span class="prompt">~</span> <span class="cmd">cat now.md</span></span>
 <span class="line out">co-op @ renellence: one database, three apps (pulse · edge · compass)</span>
 <span class="line"><span class="prompt">~</span> <span class="cmd">ls projects/</span></span>
+<span class="line out"><span class="tok-dir">silent-speech/</span>  <span class="tok-dir">stress-detector/</span>  <span class="tok-dir">gpt-from-scratch/</span></span>
 <span class="line out"><span class="tok-dir">nightshift/</span>  <span class="tok-dir">yai/</span>  <span class="tok-dir">picked/</span>  <span class="tok-dir">unitpilot/</span>  <span class="tok-dir">deepseek-worker/</span></span>
 <span class="line"><span class="prompt">~</span> <span class="cursor"></span></span></pre>
         </div>
@@ -913,6 +918,121 @@
           <h2>Other projects</h2>
         </header>
 
+        <article class="case pane reveal" id="silent-speech" data-file="silent-speech/README.md">
+          <div class="case-head">
+            <p class="feature-label">Machine learning · Dec 2026</p>
+            <h3>Silent Speech</h3>
+            <p class="case-lede">
+              A neural network that reads lips. It watches 12 frames of a mouth, with no sound, and picks which of four words was said: blue, green, red or white. The network and its training loop are written by hand in PyTorch, with no <code>nn.Module</code> or built-in optimizers.
+            </p>
+          </div>
+          <ul class="metrics">
+            <li><b>68.9%</b><span>on 3 speakers it had never seen</span></li>
+            <li><b>25%</b><span>random guessing</span></li>
+            <li><b>9,892</b><span>word clips from 10 speakers</span></li>
+          </ul>
+          <div class="case-grid">
+            <div class="point">
+              <h4>Tested on strangers</h4>
+              <p>Test speakers never appear in training, so the score measures reading a new person's lips. It varies a lot by person: 92.6%, 70.7% and 45.8% on the three.</p>
+            </div>
+            <div class="point">
+              <h4>Movement only</h4>
+              <p>Each clip's average frame is subtracted, so skin, steady shadows and lighting drop out and only the lip movement is left.</p>
+            </div>
+            <div class="point">
+              <h4>Finding the mouth</h4>
+              <p>A warm-up network trained on 1,000 of my own webcam frames cut the error in locating a mouth from 150 px to 57 px.</p>
+            </div>
+          </div>
+          <ul class="chips"><li>Python</li><li>PyTorch</li><li>OpenCV</li><li>MediaPipe</li><li>GRID corpus</li></ul>
+          <a class="link-arrow" href="https://github.com/yousefk07/silent-speech" target="_blank" rel="noopener">code on GitHub <span aria-hidden="true">↗</span></a>
+        </article>
+
+        <article class="feature pane reveal" id="stress-detector" data-file="stress-detector/README.md">
+          <figure class="feature-visual">
+            <img src="stress-detector-hand.jpg?v=1" alt="A hand with kitchen-foil electrodes wrapped around two fingers, wired to a breadboard and an Arduino-compatible board on a desk" width="720" height="1280" loading="lazy">
+            <figcaption>The sensor: kitchen foil, three resistors and an Arduino-compatible board.</figcaption>
+          </figure>
+          <div class="feature-body">
+            <p class="feature-label">Machine learning + hardware · Dec 2026</p>
+            <h3>Stress Detector</h3>
+            <p>A homemade skin sensor and a neural network that tells calm from stressed. It started as an attempt at a lie detector. Nothing can reliably detect lies, but nervous fingers sweat slightly, and sweat conducts electricity.</p>
+            <ul class="metrics">
+              <li><b>83%</b><span>on 5 people it had never seen</span></li>
+              <li><b>65%</b><span>always answering "calm"</span></li>
+              <li><b>10</b><span>people it trained on</span></li>
+            </ul>
+            <h4 class="md-h"><span class="tok-com">##</span> How it works</h4>
+            <ul class="bullets">
+              <li>Recordings from the public WESAD study are cut into one-minute pieces and scaled to each person's own normal.</li>
+              <li>A small PyTorch network, with a hand-written training loop, labels each minute calm or stressed.</li>
+              <li>The foil sensor streams readings from the Arduino, so the network can also run live on me.</li>
+            </ul>
+            <h4 class="md-h"><span class="tok-com">##</span> What it can't do</h4>
+            <p>It detects stress, not lies. The 83% uses each person's whole recording, and the live version hasn't been formally tested. One person's skin reacted the opposite way to most, and the network got them wrong most of the time.</p>
+            <ul class="chips"><li>Python</li><li>PyTorch</li><li>Arduino</li><li>C++</li><li>Signal processing</li></ul>
+            <a class="link-arrow" href="https://github.com/yousefk07/stress-detector" target="_blank" rel="noopener">code on GitHub <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+
+        <article class="case pane reveal" id="gpt-from-scratch" data-file="gpt-from-scratch/README.md">
+          <div class="case-head">
+            <p class="feature-label">Machine learning · Dec 2026</p>
+            <h3>GPT From Scratch</h3>
+            <p class="case-lede">
+              Character-level language models built from first principles, working up from counting letter pairs toward a GPT-style transformer. Every PyTorch model is trained with a hand-written gradient descent loop.
+            </p>
+          </div>
+          <ul class="metrics">
+            <li><b>1.42</b><span>test loss, 180K-parameter MLP</span></li>
+            <li><b>1.71</b><span>best counting model, same text</span></li>
+            <li><b>7M</b><span>characters, from 10 classic novels</span></li>
+          </ul>
+          <div class="case-grid">
+            <div class="point">
+              <h4>Counting first</h4>
+              <p>An n-gram model that counts which letter follows which, with add-one smoothing. It set the score the neural network had to beat.</p>
+            </div>
+            <div class="point">
+              <h4>Overfitting, measured</h4>
+              <p>At a 20-character window the counting model's training loss falls to 0.008 while its loss on unseen text climbs to 4.31: it copies the book instead of learning English.</p>
+            </div>
+            <div class="point">
+              <h4>Handwriting too</h4>
+              <p>The same hand-written loop reached 97.2% on MNIST digits and 85.5% on EMNIST letters across 26 classes.</p>
+            </div>
+          </div>
+          <ul class="chips"><li>Python</li><li>PyTorch</li><li>Jupyter</li><li>Embeddings</li></ul>
+          <a class="link-arrow" href="https://github.com/yousefk07/gpt-from-scratch" target="_blank" rel="noopener">code on GitHub <span aria-hidden="true">↗</span></a>
+        </article>
+
+        <article class="case pane reveal" id="pequalnp-proofs" data-file="pequalnp-proofs/README.md">
+          <div class="case-head">
+            <p class="feature-label">Formal proofs · Nov 2026</p>
+            <h3>P vs NP proofs in Lean</h3>
+            <p class="case-lede">
+              Lean 4 proofs about computational complexity, each one machine-checked. Anyone can point an AI agent at an open gap: one statement, written in Lean, that still needs a proof. It doesn't claim that P versus NP is settled.
+            </p>
+          </div>
+          <div class="case-grid">
+            <div class="point">
+              <h4>What counts</h4>
+              <p>A statement counts only when the checker accepts a proof of it against a pinned Lean toolchain and a pinned Mathlib.</p>
+            </div>
+            <div class="point">
+              <h4>No shortcuts</h4>
+              <p>A proof with <code>sorry</code> anywhere, or any axiom beyond Lean's three standard ones, is refused.</p>
+            </div>
+            <div class="point">
+              <h4>Open to outside agents</h4>
+              <p>A gap is handed out on a lease, proved in one file and sent in as a pull request, where the checks run again.</p>
+            </div>
+          </div>
+          <ul class="chips"><li>Lean 4</li><li>Mathlib</li><li>Node.js</li><li>GitHub Actions</li></ul>
+          <a class="link-arrow" href="https://github.com/yousefk07/pequalnp-proofs" target="_blank" rel="noopener">code on GitHub <span aria-hidden="true">↗</span></a>
+        </article>
+
         <article class="pane reveal" id="nightshift" data-file="nightshift/README.md">
           <div class="feature">
           <div class="feature-visuals">
@@ -1256,7 +1376,7 @@
           </div>
           <div class="skill-group">
             <h3><span class="tok-key">frameworks</span>:</h3>
-            <ul class="chips chips-lg"><li>Node.js</li><li>React</li><li>Next.js</li><li>tRPC</li><li>Prisma</li><li>Material UI</li><li>Tailwind CSS</li><li>LangChain</li><li>LangGraph</li></ul>
+            <ul class="chips chips-lg"><li>Node.js</li><li>React</li><li>Next.js</li><li>tRPC</li><li>Prisma</li><li>Material UI</li><li>Tailwind CSS</li><li>PyTorch</li><li>LangChain</li><li>LangGraph</li></ul>
           </div>
           <div class="skill-group">
             <h3><span class="tok-key">infrastructure</span>:</h3>
